@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>픽 글로우 · Pick Glow 셀렉션</title>
+<style>
+/*
+  Three things this page could be off the phone:
+  1. A warm linen apothecary tray with brass price tags
+  2. A glowing pearl-ivory cosmetic & wellness boutique counter (#FBF8F3 ground, espresso ink #1C1917, amber-gold & botanical teal accents)
+  3. A botanical emerald health-shop leaflet
+
+  Chosen: #2 — Glowing pearl-ivory wellness boutique counter.
+  Ground: #FBF8F3 (light) / #161412 (dark), cards in crisp #FFFFFF / #211E1B with warm hairline borders (#E7E0D6 / #342F2A),
+  display font Hahmlet for editorial boutique trust, Pretendard for clear product specs & prices.
+*/
+:root {
+  --bg: #FBF8F3;
+  --surface: #FFFFFF;
+  --surface-alt: #F3EDE3;
+  --ink: #1C1917;
+  --ink-muted: #57534E;
+  --border: #E7E0D6;
+  --accent: #0F766E;
+  --accent-soft: #E6F4F1;
+  --gold: #B45309;
+  --gold-soft: #FEF3C7;
+  --coupang: #C83228;
+  --coupang-soft: #FDECEC;
+  --naver: #029E48;
+  --naver-soft: #E8F8EE;
+  --shadow: 0 4px 16px rgba(28, 25, 23, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161412;
+    --surface: #211E1B;
+    --surface-alt: #2B2723;
+    --ink: #F5F2ED;
+    --ink-muted: #B8B0A6;
+    --border: #36302A;
+    --accent: #2DD4BF;
+    --accent-soft: #133834;
+    --gold: #F59E0B;
+    --gold-soft: #3D2B0D;
+    --coupang: #F87171;
+    --coupang-soft: #3C1B1B;
+    --naver: #4ADE80;
+    --naver-soft: #143622;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px 16px calc(32px + env(safe-area-inset-bottom));
+}
+
+/* Boutique Counter Header */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.hero-left {
+  min-width: 0;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 5px 11px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-family: 'Hahmlet', serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  letter-spacing: -0.02em;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.hero-art {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* Channel Tabs */
+.channel-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tab-btn {
+  min-height: 46px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px 6px;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.tab-btn:active {
+  transform: scale(0.97);
+}
+
+.tab-btn[aria-selected="true"][data-tab="self"] {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+.tab-btn[aria-selected="true"][data-tab="deals"] {
+  background: var(--coupang);
+  color: #FFFFFF;
+  border-color: var(--coupang);
+}
+
+/* Controls Row (Quantity & Concern Filter) */
+.controls-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qty-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.qty-btn {
+  min-height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.qty-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.deal-search {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.deal-search:focus {
+  border-color: var(--accent);
+}
+
+.deal-num {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: var(--accent);
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  min-width: 0;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+
+.chip {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.chip.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* Product Grid */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 680px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-top {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  align-items: flex-start;
+}
+
+.thumb {
+  width: 104px;
+  height: 104px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.fav-btn {
+  min-width: 44px;
+  min-height: 44px;
+  margin: -8px -8px -8px 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+  border-radius: 999px;
+}
+
+.fav-btn.saved {
+  color: #E11D48;
+}
+
+.prod-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.spec {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.card-bottom {
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.price-col {
+  min-width: 0;
+}
+
+.price-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+  display: block;
+}
+
+.price-val {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.save-note {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-left: 4px;
+}
+
+.buy-link {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Affiliate Panels */
+.panel {
+  display: none;
+}
+.panel.active {
+  display: block;
+}
+
+.aff-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+
+.aff-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.aff-badge {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.aff-badge.coupang {
+  background: var(--coupang-soft);
+  color: var(--coupang);
+}
+
+.aff-badge.naver {
+  background: var(--naver-soft);
+  color: var(--naver);
+}
+
+.aff-title {
+  margin: 0 0 6px;
+  font-family: 'Hahmlet', serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.aff-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.aff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-primary, .btn-outline {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-primary.coupang { background: var(--coupang); color: #FFFFFF; }
+.btn-primary.naver { background: var(--naver); color: #FFFFFF; }
+
+.btn-outline {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+/* Notice Footer */
+.notice {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-left">
+      <div class="brand-mark">PICK GLOW · 오늘의 건강·이너뷰티 큐레이션</div>
+      <h1>픽 글로우 셀렉션</h1>
+      <p class="hero-sub">스마트스토어 인기 5종 비교부터 오늘의 특가 링크까지 한곳에서</p>
+    </div>
+    <span class="hero-art" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;font-size:40px;line-height:1;">🛍️</span>
+  </header>
+
+  <nav class="channel-tabs" role="tablist" aria-label="채널 선택">
+    <button class="tab-btn" role="tab" aria-selected="true" data-tab="self">✨ 자사몰 5종</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="deals">🔥 오늘의 특가</button>
+  </nav>
+
+  <!-- Panel 1: Pick Glow Self Store -->
+  <section id="panel-self" class="panel active">
+    <div class="controls-box">
+      <div class="qty-switch" role="group" aria-label="구매 수량 선택">
+        <button class="qty-btn active" data-qty="single">1박스 · 1개 (가볍게 체험)</button>
+        <button class="qty-btn" data-qty="multi">다수량 세트 (더 알뜰하게)</button>
+      </div>
+      <div class="chips" role="group" aria-label="고민별 필터">
+        <button class="chip active" data-cat="all">전체 5종</button>
+        <button class="chip" data-cat="skin">피부·콜라겐</button>
+        <button class="chip" data-cat="heart">혈행·눈 rTG</button>
+        <button class="chip" data-cat="gut">장 건강·유산균</button>
+        <button class="chip" data-cat="energy">피로·마그네슘</button>
+        <button class="chip" data-cat="joint">관절·효도선물</button>
+      </div>
+    </div>
+
+    <div class="grid" id="product-grid"></div>
+  </section>
+
+  <!-- Panel 2: Unified Affiliate Deals -->
+  <section id="panel-deals" class="panel">
+    <div class="controls-box">
+      <input id="deal-search" class="deal-search" type="search" placeholder="번호(예: 08) 또는 상품명 검색..." aria-label="특가 번호 또는 상품명 검색">
+      <div class="chips" role="group" aria-label="쇼핑몰 필터">
+        <button class="chip deal-chip active" data-mall="all">전체</button>
+        <button class="chip deal-chip" data-mall="쿠팡">쿠팡</button>
+        <button class="chip deal-chip" data-mall="롯데ON">롯데ON</button>
+        <button class="chip deal-chip" data-mall="지마켓">지마켓</button>
+        <button class="chip deal-chip" data-mall="하이마트">하이마트</button>
+        <button class="chip deal-chip" data-mall="네이버">네이버</button>
+      </div>
+    </div>
+
+    <div id="deals-grid" class="grid"></div>
+  </section>
+
+  <footer class="notice">
+    · 본 페이지는 픽 글로우(Pick Glow) 상품 비교 및 큐레이션 안내용이며, 건강기능식품은 질병의 예방·치료를 위한 의약품이 아닙니다.<br>
+    · 쿠팡 파트너스, 네이버 쇼핑 커넥트, 링크프라이스 등 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다.
+  </footer>
+</div>
+
+<script>
+const PRODUCTS = [
+  {
+    id: 'collagen',
+    cat: 'skin',
+    badge: '피부 · 300달톤',
+    title: '웰러스 저분자 어린 피쉬콜라겐 펩타이드',
+    spec: '300달톤 초저분자 · 200g · 물에 사르르 녹는 하루 한 스푼',
+    img: 'img/collagen.jpg',
+    singleLabel: '1통 (200g)',
+    singlePrice: '34,800원',
+    multiLabel: '1통 기준 (단품 판매)',
+    multiPrice: '34,800원',
+    saveNote: '초저분자 100%',
+    url: 'https://smartstore.naver.com/pickglowstore'
+  },
+  {
+    id: 'omega3',
+    cat: 'heart',
+    badge: '혈행 · 비린내 ZERO',
+    title: '한미양행 초임계 장용성 rTG 오메가3',
+    spec: '비타민D·E 함유 · 30캡슐 · 위에서 안 녹고 장까지 가는 코팅',
+    img: 'img/omega3.jpg',
+    singleLabel: '1박스 (30캡슐)',
+    singlePrice: '15,900원',
+    multiLabel: '3박스 세트',
+    multiPrice: '37,900원',
+    saveNote: '9,800원 절약',
+    url: 'https://smartstore.naver.com/pickglowstore'
+  },
+  {
+    id: 'probiotics',
+    cat: 'gut',
+    badge: '장 건강 · 100억 CFU',
+    title: '네이처랜드 컴플리트 프로바이오틱스 17종',
+    spec: '캐나다산 17종 복합 유산균 · 60캡슐(2달분) · ALU-ALU 특수포장',
+    img: 'img/probiotics.jpg',
+    singleLabel: '1통 (2달분)',
+    singlePrice: '28,900원',
+    multiLabel: '3통 세트 (6달분)',
+    multiPrice: '86,700원',
+    saveNote: '6개월 루틴',
+    url: 'https://smartstore.naver.com/pickglowstore'
+  },
+  {
+    id: 'magnesium',
+    cat: 'energy',
+    badge: '피로 · 흡수 빠른 액상',
+    title: '보령 마시는 젖산마그네슘 250',
+    spec: '14병입 · 비타민B군·아연 배합 · 알약 대신 한 병 쭉',
+    img: 'img/magnesium.jpg',
+    singleLabel: '1박스 (14병)',
+    singlePrice: '39,000원',
+    multiLabel: '3박스 세트',
+    multiPrice: '105,300원',
+    saveNote: '11,700원 절약',
+    url: 'https://smartstore.naver.com/pickglowstore'
+  },
+  {
+    id: 'chondroitin',
+    cat: 'joint',
+    badge: '관절 · 부모님 선물',
+    title: '보령 마시는 콘드로이친 3000 액상',
+    spec: '30ml × 30병 (1개월분) · 목 넘김 편한 하루 한 병 액상',
+    img: 'img/chondroitin.jpg',
+    singleLabel: '1개월분 (30병)',
+    singlePrice: '59,800원',
+    multiLabel: '2개월분 (60병)',
+    multiPrice: '113,620원',
+    saveNote: '5,980원 절약',
+    url: 'https://smartstore.naver.com/pickglowstore'
+  }
+];
+
+let currentQty = 'single';
+let currentCat = 'all';
+
+const grid = document.getElementById('product-grid');
+
+function isFav(id) {
+  return localStorage.getItem('pg_fav_' + id) === '1';
+}
+
+function toggleFav(id) {
+  const next = isFav(id) ? '0' : '1';
+  localStorage.setItem('pg_fav_' + id, next);
+  renderProducts();
+}
+
+function renderProducts() {
+  grid.innerHTML = '';
+  const list = PRODUCTS.filter(p => currentCat === 'all' || p.cat === currentCat);
+
+  list.forEach(p => {
+    const card = document.createElement('article');
+    card.className = 'card';
+
+    const top = document.createElement('div');
+    top.className = 'card-top';
+
+    const img = document.createElement('img');
+    img.className = 'thumb';
+    img.src = p.img;
+    img.alt = p.title;
+
+    const info = document.createElement('div');
+    info.className = 'card-info';
+
+    const tagRow = document.createElement('div');
+    tagRow.className = 'tag-row';
+
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.textContent = p.badge;
+
+    const favBtn = document.createElement('button');
+    favBtn.className = 'fav-btn' + (isFav(p.id) ? ' saved' : '');
+    favBtn.setAttribute('aria-label', '찜하기');
+    favBtn.textContent = isFav(p.id) ? '♥' : '♡';
+    favBtn.style.fontSize = '20px';
+    favBtn.addEventListener('click', () => toggleFav(p.id));
+
+    tagRow.append(badge, favBtn);
+
+    const h3 = document.createElement('h3');
+    h3.className = 'prod-title';
+    h3.textContent = p.title;
+
+    const spec = document.createElement('p');
+    spec.className = 'spec';
+    spec.textContent = p.spec;
+
+    info.append(tagRow, h3, spec);
+    top.append(img, info);
+
+    const bottom = document.createElement('div');
+    bottom.className = 'card-bottom';
+
+    const priceCol = document.createElement('div');
+    priceCol.className = 'price-col';
+
+    const pLabel = document.createElement('span');
+    pLabel.className = 'price-label';
+    pLabel.textContent = currentQty === 'single' ? p.singleLabel : p.multiLabel;
+
+    const pVal = document.createElement('span');
+    pVal.className = 'price-val';
+    pVal.textContent = currentQty === 'single' ? p.singlePrice : p.multiPrice;
+
+    priceCol.append(pLabel, pVal);
+
+    if (currentQty === 'multi' && p.saveNote) {
+      const note = document.createElement('span');
+      note.className = 'save-note';
+      note.textContent = '· ' + p.saveNote;
+      priceCol.append(note);
+    }
+
+    const buy = document.createElement('a');
+    buy.className = 'buy-link';
+    buy.href = p.url;
+    buy.target = '_blank';
+    buy.rel = 'noopener';
+    buy.textContent = '구매하기';
+
+    bottom.append(priceCol, buy);
+    card.append(top, bottom);
+    grid.append(card);
+  });
+}
+
+// Tab switching (device-local state in sessionStorage)
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    sessionStorage.setItem('pg_tab', target);
+    document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
+  });
+});
+
+// Quantity toggle
+document.querySelectorAll('.qty-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentQty = btn.dataset.qty;
+    document.querySelectorAll('.qty-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderProducts();
+  });
+});
+
+const DEALS = [
+  { num:'18', mall:'쿠팡', mallLabel:'쿠팡', title:'킨더 부에노 미니 97g', price:'3,980원', desc:'헤이즐넛 크림 웨하스 미니 초콜릿 · 개별포장 · 리뷰 4,049 · 로켓배송 · 32% 할인', url:'https://link.coupang.com/a/jBtPtY2pG0', img:'img/choco-2.jpg' },
+  { num:'17', mall:'쿠팡', mallLabel:'쿠팡', title:'밀카 초콜릿 버블리 90g × 2개', price:'6,820원', desc:'알파인 밀크 버블리 초콜릿 · 총 180g · 리뷰 3,418 · 로켓배송 · 28% 할인', url:'https://link.coupang.com/a/jBtMrNVOA8', img:'img/choco-1.jpg' },
+  { num:'16', mall:'쿠팡', mallLabel:'쿠팡', title:'곰곰 아메리카노 다크로스트 1g × 100개입', price:'10,570원', desc:'100% 아라비카 원두 스틱 · 리뷰 38,586 · 로켓배송 · 47% 할인', url:'https://link.coupang.com/a/jBtCWtaKOq', img:'img/coffee-2.jpg' },
+  { num:'15', mall:'쿠팡', mallLabel:'쿠팡', title:'G7 블랙 커피 2g × 100개입', price:'14,850원', desc:'베트남 G7 인스턴트 블랙커피 · 리뷰 223,980 · 로켓배송 · 48% 할인', url:'https://link.coupang.com/a/jBtzVa4xsO', img:'img/coffee-1.jpg' },
+  { num:'14', mall:'네이버', mallLabel:'네이버', title:'비플레인 녹두 약산성 클렌징폼 100ml × 2개', price:'18,900원', desc:'총 200ml · 네이버단독 · 리뷰 38,511 (★4.87) · 47% 할인', url:'https://naver.me/xhP3P7Z2', img:'img/naver-6.jpg' },
+  { num:'13', mall:'네이버', mallLabel:'네이버', title:'미닉스 음식물 처리기 더플렌더 MAX 3L', price:'439,000원', desc:'가정용 분쇄·건조기 3L · 리뷰 27,493 (★4.84) · 42% 할인', url:'https://naver.me/IgMLFAOI', img:'img/naver-5.jpg' },
+  { num:'12', mall:'네이버', mallLabel:'네이버', title:'메디킨 트리플 콤보 멀티 스킨케어 디바이스', price:'199,000원', desc:'CSD-ETEP10LW · 메디킨 공식 · ★4.88 · 39% 할인', url:'https://naver.me/5Xcgd4Kk', img:'img/naver-4.jpg' },
+  { num:'11', mall:'네이버', mallLabel:'네이버', title:'한일의료기 탄소매트 1인용 전기장판', price:'69,000원', desc:'전자파 없는 온열매트 · 리뷰 26,173 (★4.87) · 36% 할인', url:'https://naver.me/FoXP4sJM', img:'img/naver-3.jpg' },
+  { num:'10', mall:'네이버', mallLabel:'네이버', title:'레이캅 RS5 무선 침구청소기 UV살균', price:'259,000원', desc:'진드기 제거 · 침대/쇼파/패브릭 · 리뷰 747 (★4.92) · 21% 할인', url:'https://naver.me/Gqf3vYwp', img:'img/naver-2.jpg' },
+  { num:'09', mall:'네이버', mallLabel:'네이버', title:'레이캅 레니 무선 침구청소기 UV살균', price:'189,000원', desc:'진드기 제거 · 이물/매트리스 · 리뷰 2,046 (★4.9) · 20% 할인', url:'https://naver.me/xAfoxBZQ', img:'img/naver-1.jpg' },
+  { num:'08', mall:'하이마트', mallLabel:'하이마트', title:'샥즈 오픈닷 2 (E320) 블루그레이 정품', price:'287,040원', desc:'클립형 오픈형 무선 블루투스 이어폰 · 공식 정품 · 4% 할인', url:'https://app.ac/cAVxTk503', img:'img/linkprice-4.jpg' },
+  { num:'07', mall:'하이마트', mallLabel:'하이마트', title:'브라운 전기면도기 62-B1000S', price:'119,000원', desc:'3헤드 왕복식 · 건식+습식 · IPX7 방수 · 40.2% 할인', url:'https://app.ac/KAVxTu573', img:'img/linkprice-3.jpg' },
+  { num:'06', mall:'지마켓', mallLabel:'지마켓', title:'나우푸드 마그네슘 글리시네이트 180정 × 2병', price:'45,840원', desc:'1정당 100mg · 3개월분 · 아이허브 · 17.3% 할인', url:'https://app.ac/7qD1vu283', img:'img/linkprice-2.jpg' },
+  { num:'05', mall:'롯데ON', mallLabel:'롯데ON', title:'스포츠리서치 알래스카 오메가3 180정 × 2병', price:'103,700원', desc:'1250mg(오메가3 1040mg) · 총 360정 · 유통기한 2029.4 · 15% 할인', url:'https://app.ac/qtnzNGM73', img:'img/linkprice-1.jpg' },
+  { num:'04', mall:'쿠팡', mallLabel:'쿠팡', title:'샤오미 H50 로봇청소기 (OV43GL)', price:'339,000원', desc:'화이트 · 모델 OV43GL · 38% 할인', url:'https://link.coupang.com/a/jBqYcsIYyy', img:'img/coupang-4.jpg' },
+  { num:'03', mall:'쿠팡', mallLabel:'쿠팡', title:'일리윤 세라마이드 아토 집중 바디크림 500ml', price:'19,940원', desc:'무향 · 민감·건조 피부용 · 로켓배송 · 42% 할인', url:'https://link.coupang.com/a/jBqWhOIfwi', img:'img/coupang-3.jpg' },
+  { num:'02', mall:'쿠팡', mallLabel:'쿠팡', title:'한일 온열 찜질기 블랙 라지 HP-4085B', price:'55,450원', desc:'라지 85×40cm · 허리·복부 찜질용 필로우형 · 73% 할인', url:'https://link.coupang.com/a/jBqTQLZdjo', img:'img/coupang-2.jpg' },
+  { num:'01', mall:'쿠팡', mallLabel:'쿠팡', title:'매일두유 99.9 서리태 190ml × 24팩', price:'13,990원', desc:'국산 서리태 99.9% · 무가당 · 식물성 단백질 9.0g · 로켓배송 · 21% 할인', url:'https://link.coupang.com/a/jBqSsU0aei', img:'img/coupang-1.jpg' }
+];
+let currentMall = 'all';
+let dealQuery = '';
+
+function renderDeals() {
+  const dealsGrid = document.getElementById('deals-grid');
+  if (!dealsGrid) return;
+  dealsGrid.innerHTML = '';
+  const q = dealQuery.trim().toLowerCase().replace(/^#/, '');
+  const list = DEALS.filter(d => {
+    const matchMall = currentMall === 'all' || d.mall === currentMall;
+    const matchQ = !q || d.num.includes(q) || d.title.toLowerCase().includes(q) || (d.desc || '').toLowerCase().includes(q);
+    return matchMall && matchQ;
+  });
+  list.forEach(d => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    const top = document.createElement('div');
+    top.className = 'card-top';
+    if (d.img) {
+      const img = document.createElement('img');
+      img.className = 'thumb';
+      img.src = d.img;
+      img.alt = d.title;
+      img.loading = 'lazy';
+      top.append(img);
+    }
+    const info = document.createElement('div');
+    info.className = 'card-info';
+    const badgeRow = document.createElement('div');
+    const numBadge = document.createElement('span');
+    numBadge.className = 'deal-num';
+    numBadge.textContent = `#${d.num}`;
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.textContent = d.mallLabel;
+    badgeRow.append(numBadge, badge);
+    const h3 = document.createElement('h3');
+    h3.className = 'prod-title';
+    h3.textContent = d.title;
+    const spec = document.createElement('p');
+    spec.className = 'spec';
+    spec.textContent = d.desc || '';
+    info.append(badgeRow, h3, spec);
+    top.append(info);
+    const bottom = document.createElement('div');
+    bottom.className = 'card-bottom';
+    const price = document.createElement('span');
+    price.className = 'price-val';
+    price.textContent = d.price || '특가 확인';
+    const buy = document.createElement('a');
+    buy.className = 'buy-link';
+    buy.href = d.url;
+    buy.target = '_blank';
+    buy.rel = 'noopener';
+    buy.textContent = '특가 보러가기';
+    bottom.append(price, buy);
+    card.append(top, bottom);
+    dealsGrid.append(card);
+  });
+}
+
+// Category filter
+document.querySelectorAll('.chip:not(.deal-chip)').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentCat = btn.dataset.cat;
+    document.querySelectorAll('.chip:not(.deal-chip)').forEach(b => b.classList.toggle('active', b === btn));
+    renderProducts();
+  });
+});
+
+document.querySelectorAll('.deal-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentMall = btn.dataset.mall;
+    document.querySelectorAll('.deal-chip').forEach(b => b.classList.toggle('active', b === btn));
+    renderDeals();
+  });
+});
+
+const dealSearchEl = document.getElementById('deal-search');
+if (dealSearchEl) {
+  dealSearchEl.addEventListener('input', () => {
+    dealQuery = dealSearchEl.value;
+    renderDeals();
+  });
+}
+
+const savedTab = sessionStorage.getItem('pg_tab');
+if (savedTab) {
+  const b = document.querySelector(`.tab-btn[data-tab="${savedTab}"]`);
+  if (b) b.click();
+}
+
+renderProducts();
+renderDeals();
+</script>
+</body>
+</html>
