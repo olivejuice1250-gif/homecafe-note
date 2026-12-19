@@ -30,6 +30,7 @@
   --coupang-soft: #FDECEC;
   --naver: #029E48;
   --naver-soft: #E8F8EE;
+  --discount: #DC2626;
   --shadow: 0 4px 16px rgba(28, 25, 23, 0.06);
 }
 
@@ -49,6 +50,7 @@
     --coupang-soft: #3C1B1B;
     --naver: #4ADE80;
     --naver-soft: #143622;
+    --discount: #F87171;
     --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
   }
 }
@@ -290,6 +292,7 @@ h1 {
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .card-top {
@@ -388,6 +391,21 @@ h1 {
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--ink);
+}
+
+.price-group {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.discount-rate {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--discount);
 }
 
 .save-note {
@@ -516,7 +534,7 @@ h1 {
       <h1>픽 글로우 셀렉션</h1>
       <p class="hero-sub">스마트스토어 인기 5종 비교부터 오늘의 특가 링크까지 한곳에서</p>
     </div>
-    <span class="hero-art" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;font-size:40px;line-height:1;">🛍️</span>
+    <div class="hero-art" style="font-size:44px;display:flex;align-items:center;justify-content:center;" aria-hidden="true">🛍️</div>
   </header>
 
   <nav class="channel-tabs" role="tablist" aria-label="채널 선택">
@@ -816,23 +834,35 @@ function renderDeals() {
     const h3 = document.createElement('h3');
     h3.className = 'prod-title';
     h3.textContent = d.title;
+    const rawDesc = d.desc || '';
+    const discMatch = rawDesc.match(/(?:\s*·\s*)?(\d+(?:\.\d+)?%)\s*할인/);
+    const cleanDesc = discMatch ? rawDesc.replace(discMatch[0], '').trim() : rawDesc;
     const spec = document.createElement('p');
     spec.className = 'spec';
-    spec.textContent = d.desc || '';
+    spec.textContent = cleanDesc;
     info.append(badgeRow, h3, spec);
     top.append(info);
     const bottom = document.createElement('div');
     bottom.className = 'card-bottom';
+    const priceGroup = document.createElement('div');
+    priceGroup.className = 'price-group';
+    if (discMatch) {
+      const disc = document.createElement('span');
+      disc.className = 'discount-rate';
+      disc.textContent = discMatch[1];
+      priceGroup.append(disc);
+    }
     const price = document.createElement('span');
     price.className = 'price-val';
     price.textContent = d.price || '특가 확인';
+    priceGroup.append(price);
     const buy = document.createElement('a');
     buy.className = 'buy-link';
     buy.href = d.url;
     buy.target = '_blank';
     buy.rel = 'noopener';
     buy.textContent = '특가 보러가기';
-    bottom.append(price, buy);
+    bottom.append(priceGroup, buy);
     card.append(top, bottom);
     dealsGrid.append(card);
   });
