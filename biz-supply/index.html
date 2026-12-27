@@ -275,7 +275,7 @@
   try { localStorage.setItem('__biz_probe','1'); localStorage.removeItem('__biz_probe'); } catch(e){ storeOK = false; }
 
   function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
-  function fmtRev(n){ return n >= 10000 ? (Math.floor(n/100)/10).toFixed(1).replace(/\.0$/,'') + '만' : fmt(n); }
+  function fmtRev(n){ return n >= 10000 ? (Math.floor(n/1000)/10).toFixed(1).replace(/\.0$/,'') + '만' : fmt(n); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
   function getChk(id){
     if(!storeOK) return false;
@@ -318,7 +318,7 @@
             '<div class="prices">' +
               '<p class="unit"><span class="unit-label">' + esc(it.unit) + '</span>' +
                 '<span class="unit-val"><span class="unit-num">' + esc(it.per) + '</span><span class="unit-won">원</span></span></p>' +
-              '<p class="total">총<b>' + fmt(it.price) + '원</b>' +
+              '<p class="total">총 <b>' + fmt(it.price) + '원</b>' +
                 (it.sub ? '<span class="sub">' + esc(it.sub) + '</span>' : '') + '</p>' +
             '</div>' +
           '</div>' +
