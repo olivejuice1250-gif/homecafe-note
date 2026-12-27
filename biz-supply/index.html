@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="식당·음식점·배달 사장님을 위한 비품 단가표. 위생장갑, 물티슈, 키친타올, 냅킨, 주방세제, 락스, 종이컵, 젓가락, 위생롤백을 장당·개당·L당 단가로 비교합니다.">
+<title>사장님 비품 단가표</title>
+<style>
+  :root{
+    --ground:#F6F7F9; --card:#FFFFFF; --fill:#F3F4F6;
+    --text:#111214; --quiet:#62676F; --faint:#9AA0A8;
+    --key:#000000; --on-key:#FFFFFF;
+    --green:#0E7A3C;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#101114; --card:#1B1D22; --fill:rgb(255 255 255 / .07);
+      --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
+      --key:#F4F5F7; --on-key:#111214;
+      --green:#4CC27B;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--ground); color:var(--text);
+    font-family:Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:18px 16px calc(32px + env(safe-area-inset-bottom));}
+
+  /* header */
+  .title-row{display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px;}
+  h1{margin:0; font-size:21px; font-weight:800; letter-spacing:-.02em; line-height:1.25;}
+  .date-badge{font-size:12px; font-weight:700; color:var(--quiet); background:var(--fill); border-radius:999px; padding:5px 10px; line-height:1.2;}
+  .scope{margin:6px 0 0; font-size:13px; color:var(--quiet); line-height:1.45;}
+  .ftc{
+    margin:10px 0 0; padding:10px 12px; border-radius:12px;
+    background:var(--fill); color:var(--text);
+    font-size:12.5px; line-height:1.55; font-weight:500;
+  }
+  .ftc b{font-weight:800;}
+
+  /* controls */
+  .controls{position:sticky; top:0; z-index:5; background:var(--ground); padding:12px 0 8px;}
+  .search-row{position:relative;}
+  #q{
+    width:100%; height:46px; border:0; border-radius:12px;
+    background:var(--card); color:var(--text);
+    font:inherit; font-size:15px; padding:0 14px 0 40px;
+    outline:none; appearance:none;
+  }
+  #q::placeholder{color:var(--faint)}
+  #q:focus{box-shadow:0 0 0 2px var(--key) inset}
+  #q::-webkit-search-cancel-button{-webkit-appearance:none}
+  .search-ico{position:absolute; left:14px; top:50%; width:18px; height:18px; margin-top:-9px; color:var(--quiet); pointer-events:none;}
+
+  .chips{display:flex; gap:8px; overflow-x:auto; margin:8px -16px 0; padding:2px 16px 4px; scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none}
+  .chip, .sort{
+    appearance:none; border:0; background:var(--fill); color:var(--text);
+    font:inherit; font-size:13px; font-weight:700; height:44px; padding:0 14px;
+    border-radius:999px; white-space:nowrap; cursor:pointer; flex:0 0 auto;
+    transition:transform .12s ease-out, background .12s ease-out, color .12s ease-out;
+  }
+  .chip.on, .sort.on{background:var(--key); color:var(--on-key);}
+  .chip:active, .sort:active, .buy:active, .reset:active{transform:scale(.97)}
+
+  .toolrow{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-top:6px;}
+  .sorts{display:flex; gap:6px; flex-wrap:wrap;}
+  .pickbar{margin-left:auto; display:flex; align-items:center; gap:2px 6px;}
+  .pick-text{font-size:13px; color:var(--quiet);}
+  .pick-text b{font-size:17px; font-weight:800; color:var(--text);}
+  .pickbar.has .pick-text b{color:var(--green);}
+  .reset{
+    appearance:none; border:0; background:transparent; color:var(--quiet);
+    font:inherit; font-size:13px; font-weight:700; height:44px; padding:0 8px;
+    border-radius:999px; cursor:pointer; text-decoration:underline; text-underline-offset:3px;
+  }
+  .result-line{margin:2px 0 0; font-size:12px; color:var(--quiet);}
+
+  /* list */
+  .list{display:grid; grid-template-columns:1fr; gap:12px; margin-top:8px;}
+  @media (min-width:720px){ .list{grid-template-columns:1fr 1fr;} }
+
+  .card{
+    background:var(--card); border-radius:20px; padding:6px 14px 12px;
+    display:flex; flex-direction:column; min-width:0;
+  }
+  .card-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .chk{display:inline-flex; align-items:center; gap:6px; min-height:44px; cursor:pointer; user-select:none; position:relative;}
+  .chk input{position:absolute; width:1px; height:1px; opacity:0; margin:0;}
+  .chk .box{
+    width:22px; height:22px; border-radius:7px; border:1.5px solid var(--quiet);
+    display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+    transition:background .12s ease-out, border-color .12s ease-out, transform .12s ease-out;
+  }
+  .chk input:checked + .box{background:var(--key); border-color:var(--key);}
+  .chk input:checked + .box::after{
+    content:""; width:11px; height:5px;
+    border-left:2.4px solid var(--on-key); border-bottom:2.4px solid var(--on-key);
+    transform:rotate(-45deg) translate(1px,-1px);
+  }
+  .chk input:focus-visible + .box{outline:2px solid var(--key); outline-offset:2px;}
+  .chk-label{font-size:13px; font-weight:600; color:var(--quiet);}
+  .chk input:checked ~ .chk-label{color:var(--text);}
+  .cat-tag{font-size:12px; font-weight:700; color:var(--quiet); background:var(--fill); padding:4px 9px; border-radius:999px; white-space:nowrap;}
+
+  .body{display:flex; gap:12px; align-items:flex-start; margin-top:2px;}
+  .thumb{width:96px; height:96px; border-radius:12px; background:var(--fill); object-fit:cover; flex:0 0 auto; display:block;}
+  .info{min-width:0; flex:1;}
+  .name{margin:0; font-size:15px; font-weight:700; line-height:1.35; letter-spacing:-.01em; text-wrap:balance;}
+  .meta{margin:4px 0 0; font-size:12.5px; color:var(--quiet); line-height:1.45;}
+  .meta .dot{margin:0 4px; color:var(--faint);}
+
+  .prices{display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:8px;}
+  .unit{
+    margin:0; display:inline-flex; flex-direction:column; gap:1px;
+    background:var(--fill); border-radius:12px; padding:6px 12px 7px;
+    flex:0 0 auto;
+  }
+  .unit-label{font-size:12px; font-weight:700; color:var(--quiet); line-height:1.25;}
+  .unit-val{display:flex; align-items:baseline; gap:2px;}
+  .unit-num{font-size:30px; font-weight:800; line-height:1.08; letter-spacing:-.02em;}
+  .unit-won{font-size:15px; font-weight:700; color:var(--quiet);}
+  .total{margin:0; font-size:13px; color:var(--quiet); line-height:1.4;}
+  .total b{font-size:15px; font-weight:800; color:var(--text); margin-left:2px;}
+  .total .sub{display:block; font-size:12px; font-weight:500; color:var(--quiet); margin-top:1px;}
+
+  .buy{
+    display:flex; align-items:center; justify-content:center; height:44px; margin-top:10px;
+    border-radius:12px; background:var(--key); color:var(--on-key);
+    text-decoration:none; font-size:14px; font-weight:800; letter-spacing:-.01em;
+    transition:transform .12s ease-out;
+  }
+
+  .empty{padding:28px 8px; text-align:center; color:var(--quiet); font-size:14px; line-height:1.6;}
+
+  .footnote{margin:18px 0 0; font-size:12px; color:var(--quiet); line-height:1.55; text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-row">
+      <h1>사장님 비품 단가표</h1>
+      <span class="date-badge" id="asOf">2026.12.27 기준</span>
+    </div>
+    <p class="scope">식당 · 음식점 · 배달 1차판 — 카페·사무실 추가 예정</p>
+    <p class="ftc"><b>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b> 가격·재고는 수시 변동되므로 결제 전 쿠팡 페이지에서 확인해 주세요.</p>
+  </header>
+
+  <div class="controls">
+    <div class="search-row">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="상품명·키워드 검색 (장갑, 종이컵, 13L…)" aria-label="상품명·키워드 검색">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
+    <div class="toolrow">
+      <div class="sorts" id="sorts" role="group" aria-label="정렬">
+        <button type="button" class="sort on" data-sort="cat">카테고리 순</button>
+        <button type="button" class="sort" data-sort="price">총가격 낮은 순</button>
+        <button type="button" class="sort" data-sort="review">리뷰 많은 순</button>
+      </div>
+      <div class="pickbar" id="pickbar">
+        <span class="pick-text">이번 주 살 것 <b id="chkCount">0</b>개</span>
+        <button type="button" class="reset" id="reset">초기화</button>
+      </div>
+    </div>
+    <p class="result-line" id="resultLine"></p>
+  </div>
+
+  <section class="list" id="list" aria-live="polite"></section>
+
+  <p class="footnote">카페·사무실 등 다른 업종 비품은 다음 업데이트에 추가될 예정입니다.<br>단가는 총가격을 총수량으로 나눈 값이며, 가격·재고는 쿠팡 페이지에서 확인해 주세요.</p>
+</div>
+
+<script>
+(function(){
+  var CATS = ['전체', '위생·장갑', '물티슈·페이퍼', '세제·청소', '컵·수저·포장'];
+
+  var ITEMS = [
+    {
+      id:'gloves1', ord:1, cat:'위생·장갑',
+      name:'코멧 손이 편한 위생장갑, 2개, 500개입',
+      qtyText:'1,000매(500매×2박스)', price:10240, unit:'1장당', per:'10',
+      reviews:52404, rocket:true, sub:'웰컴백 쿠폰가 · 정가 10,800원',
+      keys:'위생장갑 비닐장갑 폴리 장갑 일회용 손 food',
+      url:'https://link.coupang.com/a/jOzEglAwFg', img:'img/biz-gloves-1.jpg'
+    },
+    {
+      id:'gloves2', ord:2, cat:'위생·장갑',
+      name:'코멧 니트릴장갑 블랙, L, 100개입, 1개',
+      qtyText:'100매', price:6990, unit:'1장당', per:'70',
+      reviews:79180, rocket:true, sub:'18% 할인 · 정가 8,490원',
+      keys:'니트릴장갑 고무장갑 블랙 위생장갑 장갑',
+      url:'https://link.coupang.com/a/jOADQwZeHQ', img:'img/biz-gloves-2.jpg'
+    },
+    {
+      id:'wipes', ord:3, cat:'물티슈·페이퍼',
+      name:'코멧 시그니처 아기물티슈 엠보싱 캡형, 55g, 100매, 10개',
+      qtyText:'1,000매(100매×10팩)', price:11690, unit:'1장당', per:'12',
+      reviews:302169, rocket:true, sub:'정가 23,900원',
+      keys:'물티슈 캡형 업소용 물티슈 엠보싱 시그니처',
+      url:'https://link.coupang.com/a/jOA3H23Jvw', img:'img/biz-wipes.jpg'
+    },
+    {
+      id:'kitchen', ord:4, cat:'물티슈·페이퍼',
+      name:'크리넥스 안심 3겹 키친타올, 140매, 20개',
+      qtyText:'2,800매(140매×20롤)', price:27410, unit:'1장당', per:'10',
+      reviews:85739, rocket:true, sub:'',
+      keys:'키친타올 키친타월 행주 주방타올 크리넥스',
+      url:'https://link.coupang.com/a/jOAHFvuspg', img:'img/biz-kitchen.jpg'
+    },
+    {
+      id:'napkin', ord:5, cat:'물티슈·페이퍼',
+      name:'코멧 뽑아쓰는 테이블 냅킨, 흰색, 1개, 10000개입',
+      qtyText:'10,000매', price:15810, unit:'1장당', per:'1.6',
+      reviews:22455, rocket:true, sub:'',
+      keys:'냅킨 테이블냅킨 업소용 냅킨 네프킨 뽑아쓰는',
+      url:'https://link.coupang.com/a/jOAJJbDkjI', img:'img/biz-napkin.jpg'
+    },
+    {
+      id:'dishsoap', ord:6, cat:'세제·청소',
+      name:'탐사 클린퐁 주방세제, 13L, 1개',
+      qtyText:'13L', price:9780, unit:'1L당', per:'752',
+      reviews:15465, rocket:true, sub:'',
+      keys:'주방세제 세제 대용량 말통 업소용 설거지',
+      url:'https://link.coupang.com/a/jOALqFoTJs', img:'img/biz-dishsoap.jpg'
+    },
+    {
+      id:'bleach', ord:7, cat:'세제·청소',
+      name:'크로바 대용량 파워향락스 13L, 1개',
+      qtyText:'13L', price:10410, unit:'1L당', per:'801',
+      reviews:1759, rocket:true, sub:'',
+      keys:'락스 대용량 살균소독 청소 표백 업소용',
+      url:'https://link.coupang.com/a/jOAOTjgOWa', img:'img/biz-bleach.jpg'
+    },
+    {
+      id:'cup', ord:8, cat:'컵·수저·포장',
+      name:'탐사 스마일 종이컵 185ml, 1000개입, 1개',
+      qtyText:'1,000개(185ml)', price:13490, unit:'1개당', per:'13',
+      reviews:79692, rocket:true, sub:'',
+      keys:'종이컵 일회용컵 커피컵 1000개',
+      url:'https://link.coupang.com/a/jOAQ7mQOhE', img:'img/biz-cup.jpg'
+    },
+    {
+      id:'chopsticks', ord:9, cat:'컵·수저·포장',
+      name:'영수산업카멜 개별포장 대나무 젓가락, 1000개입, 1세트',
+      qtyText:'1,000개입', price:23350, unit:'1개당', per:'23',
+      reviews:7583, rocket:true, sub:'',
+      keys:'나무젓가락 대나무젓가락 일회용젓가락 수저 배달',
+      url:'https://link.coupang.com/a/jOATcm69m0', img:'img/biz-chopsticks.jpg'
+    },
+    {
+      id:'rollbag', ord:10, cat:'컵·수저·포장',
+      name:'이너홈 신선한 위생롤백 대 35cm x 45cm, 500개입, 2개',
+      qtyText:'1,000매(500매×2롤)', price:14970, unit:'1장당', per:'15',
+      reviews:2306, rocket:true, sub:'19% 할인 · 정가 18,560원',
+      keys:'위생롤백 롤백 비닐봉투 비닐팩 포장 배달',
+      url:'https://link.coupang.com/a/jOAU3Cjt0e', img:'img/biz-rollbag.jpg'
+    }
+  ];
+
+  var state = { cat:'전체', sort:'cat', q:'' };
+  var listEl = document.getElementById('list');
+  var chipsEl = document.getElementById('chips');
+  var sortsEl = document.getElementById('sorts');
+  var qEl = document.getElementById('q');
+  var countEl = document.getElementById('chkCount');
+  var pickbarEl = document.getElementById('pickbar');
+  var resultLine = document.getElementById('resultLine');
+  var storeOK = true;
+  try { localStorage.setItem('__biz_probe','1'); localStorage.removeItem('__biz_probe'); } catch(e){ storeOK = false; }
+
+  function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
+  function fmtRev(n){ return n >= 10000 ? (Math.floor(n/100)/10).toFixed(1).replace(/\.0$/,'') + '만' : fmt(n); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function getChk(id){
+    if(!storeOK) return false;
+    try { return localStorage.getItem('biz_chk_' + id) === '1'; } catch(e){ return false; }
+  }
+  function setChk(id, on){
+    if(!storeOK) return;
+    try { if(on) localStorage.setItem('biz_chk_' + id, '1'); else localStorage.removeItem('biz_chk_' + id); } catch(e){}
+  }
+
+  /* chips */
+  CATS.forEach(function(c){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip' + (c === '전체' ? ' on' : '');
+    b.setAttribute('data-cat', c); b.textContent = c;
+    b.setAttribute('aria-pressed', c === '전체' ? 'true' : 'false');
+    chipsEl.appendChild(b);
+  });
+
+  function cardHTML(it){
+    var checked = getChk(it.id);
+    var meta = esc(it.qtyText) +
+      '<span class="dot">·</span>' + (it.rocket ? '로켓배송' : '일반배송') +
+      '<span class="dot">·</span>리뷰 ' + fmtRev(it.reviews);
+    return '' +
+      '<article class="card' + (checked ? ' picked' : '') + '" data-id="' + it.id + '">' +
+        '<div class="card-head">' +
+          '<label class="chk">' +
+            '<input type="checkbox" data-id="' + it.id + '"' + (checked ? ' checked' : '') + ' aria-label="' + esc(it.name) + ' 발주 체크">' +
+            '<span class="box" aria-hidden="true"></span>' +
+            '<span class="chk-label">발주</span>' +
+          '</label>' +
+          '<span class="cat-tag">' + esc(it.cat) + '</span>' +
+        '</div>' +
+        '<div class="body">' +
+          '<img class="thumb" src="' + it.img + '" alt="' + esc(it.name) + '" width="96" height="96" loading="lazy">' +
+          '<div class="info">' +
+            '<h2 class="name">' + esc(it.name) + '</h2>' +
+            '<p class="meta">' + meta + '</p>' +
+            '<div class="prices">' +
+              '<p class="unit"><span class="unit-label">' + esc(it.unit) + '</span>' +
+                '<span class="unit-val"><span class="unit-num">' + esc(it.per) + '</span><span class="unit-won">원</span></span></p>' +
+              '<p class="total">총<b>' + fmt(it.price) + '원</b>' +
+                (it.sub ? '<span class="sub">' + esc(it.sub) + '</span>' : '') + '</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<a class="buy" href="' + it.url + '" target="_blank" rel="noopener">최저가 확인</a>' +
+      '</article>';
+  }
+
+  function filtered(){
+    var q = state.q.trim().toLowerCase();
+    var list = ITEMS.filter(function(it){
+      if(state.cat !== '전체' && it.cat !== state.cat) return false;
+      if(!q) return true;
+      var hay = (it.name + ' ' + it.qtyText + ' ' + it.cat + ' ' + (it.keys || '')).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    var order = CATS.slice(1);
+    list.sort(function(a, b){
+      if(state.sort === 'price') return a.price - b.price || a.ord - b.ord;
+      if(state.sort === 'review') return b.reviews - a.reviews || a.ord - b.ord;
+      return order.indexOf(a.cat) - order.indexOf(b.cat) || a.ord - b.ord;
+    });
+    return list;
+  }
+
+  function updateCount(){
+    var n = 0;
+    ITEMS.forEach(function(it){ if(getChk(it.id)) n++; });
+    countEl.textContent = n;
+    pickbarEl.classList.toggle('has', n > 0);
+  }
+
+  function render(){
+    var list = filtered();
+    resultLine.textContent = '표시 ' + list.length + '종 / 전체 ' + ITEMS.length + '종';
+    if(!list.length){
+      listEl.innerHTML = '<p class="empty">검색 결과가 없습니다.<br>다른 키워드나 카테고리로 찾아보세요.</p>';
+      return;
+    }
+    listEl.innerHTML = list.map(cardHTML).join('');
+  }
+
+  chipsEl.addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    state.cat = b.getAttribute('data-cat');
+    Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function(x){
+      var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    render();
+  });
+
+  sortsEl.addEventListener('click', function(e){
+    var b = e.target.closest('.sort'); if(!b) return;
+    state.sort = b.getAttribute('data-sort');
+    Array.prototype.forEach.call(sortsEl.querySelectorAll('.sort'), function(x){
+      var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    render();
+  });
+
+  qEl.addEventListener('input', function(){ state.q = qEl.value; render(); });
+
+  listEl.addEventListener('change', function(e){
+    var cb = e.target.closest('input[type="checkbox"]'); if(!cb) return;
+    var id = cb.getAttribute('data-id');
+    setChk(id, cb.checked);
+    var card = cb.closest('.card');
+    if(card) card.classList.toggle('picked', cb.checked);
+    updateCount();
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    ITEMS.forEach(function(it){ setChk(it.id, false); });
+    Array.prototype.forEach.call(listEl.querySelectorAll('input[type="checkbox"]'), function(cb){
+      cb.checked = false;
+      var card = cb.closest('.card'); if(card) card.classList.remove('picked');
+    });
+    updateCount();
+  });
+
+  updateCount();
+  render();
+})();
+</script>
+</body>
+</html>
