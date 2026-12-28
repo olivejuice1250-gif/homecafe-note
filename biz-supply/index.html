@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="식당·음식점·배달 사장님을 위한 비품 단가표. 위생장갑, 물티슈, 키친타올, 냅킨, 주방세제, 락스, 종이컵, 젓가락, 위생롤백을 장당·개당·L당 단가로 비교합니다.">
+<meta name="description" content="식당·배달, 카페·베이커리, 일반 가정을 위한 비품 단가표. 위생장갑, 물티슈, 키친타올, 냅킨, 주방세제, 락스, 종이컵, 젓가락, 위생롤백, 아이스컵, 빨대, 컵홀더, 시럽펌프, 왁스페이퍼, 화장지, 세탁세제, 섬유유연제, 지퍼백, 수세미, 행주, 거름망을 장당·개당·L당 단가로 비교합니다.">
 <title>사장님 비품 단가표</title>
 <style>
   :root{
@@ -43,7 +43,7 @@
   .ftc b{font-weight:800;}
 
   /* controls */
-  .controls{position:sticky; top:0; z-index:5; background:var(--ground); padding:12px 0 8px;}
+  .controls{background:var(--ground); padding:12px 0 8px;}
   .search-row{position:relative;}
   #q{
     width:100%; height:46px; border:0; border-radius:12px;
@@ -56,7 +56,26 @@
   #q::-webkit-search-cancel-button{-webkit-appearance:none}
   .search-ico{position:absolute; left:14px; top:50%; width:18px; height:18px; margin-top:-9px; color:var(--quiet); pointer-events:none;}
 
-  .chips{display:flex; gap:8px; overflow-x:auto; margin:8px -16px 0; padding:2px 16px 4px; scrollbar-width:none;}
+  /* top-level tabs */
+  .tabs{
+    position:sticky; top:0; z-index:6; display:flex; gap:8px;
+    overflow-x:auto; margin:8px -16px 0; padding:6px 16px 6px;
+    background:var(--ground); scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    appearance:none; border:0; background:var(--fill); color:var(--text);
+    font:inherit; font-size:14px; font-weight:800; height:44px; padding:0 14px;
+    border-radius:999px; white-space:nowrap; cursor:pointer; flex:0 0 auto;
+    display:inline-flex; align-items:center; gap:6px;
+    transition:transform .12s ease-out, background .12s ease-out, color .12s ease-out;
+  }
+  .tab.on{background:var(--key); color:var(--on-key);}
+  .tab:active{transform:scale(.97)}
+  .tab .cnt{font-size:12px; font-weight:700; opacity:.65;}
+  .tab.on .cnt{opacity:.85}
+
+  .chips{display:flex; gap:8px; overflow-x:auto; margin:4px -16px 0; padding:2px 16px 4px; scrollbar-width:none;}
   .chips::-webkit-scrollbar{display:none}
   .chip, .sort{
     appearance:none; border:0; background:var(--fill); color:var(--text);
@@ -145,17 +164,18 @@
   <header>
     <div class="title-row">
       <h1>사장님 비품 단가표</h1>
-      <span class="date-badge" id="asOf">2026.12.27 기준</span>
+      <span class="date-badge" id="asOf">2026.12.28 기준</span>
     </div>
-    <p class="scope">식당 · 음식점 · 배달 1차판 — 카페·사무실 추가 예정</p>
+    <p class="scope">식당·배달 · 카페·베이커리 · 일반 가정 비품 30종 — 매장·사무실, 미용·뷰티 탭은 다음 업데이트 예정</p>
     <p class="ftc"><b>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b> 가격·재고는 수시 변동되므로 결제 전 쿠팡 페이지에서 확인해 주세요.</p>
   </header>
 
   <div class="controls">
     <div class="search-row">
       <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="상품명·키워드 검색 (장갑, 종이컵, 13L…)" aria-label="상품명·키워드 검색">
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="상품명·키워드 검색 (장갑, 아이스컵, 20L…)" aria-label="상품명·키워드 검색">
     </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="업종 탭"></div>
     <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
     <div class="toolrow">
       <div class="sorts" id="sorts" role="group" aria-label="정렬">
@@ -173,16 +193,22 @@
 
   <section class="list" id="list" aria-live="polite"></section>
 
-  <p class="footnote">카페·사무실 등 다른 업종 비품은 다음 업데이트에 추가될 예정입니다.<br>단가는 총가격을 총수량으로 나눈 값이며, 가격·재고는 쿠팡 페이지에서 확인해 주세요.</p>
+  <p class="footnote">가격은 2026-12-28 쿠팡 상품 페이지에서 직접 확인한 일반 판매가(계정별 웰컴백 쿠폰 등 개인 쿠폰가 제외)입니다.<br>단가는 총가격을 총수량으로 나눈 값(반올림)이며, 가격·재고는 쿠팡 페이지에서 확인해 주세요.</p>
 </div>
 
 <script>
 (function(){
-  var CATS = ['전체', '위생·장갑', '물티슈·페이퍼', '세제·청소', '컵·수저·포장'];
+  /* 탭 정의 — 새 업종 탭은 TABS에 항목 하나(키·라벨·아이콘·하위 카테고리)만 추가하면 된다. */
+  var TABS = [
+    { key:'restaurant', icon:'🍽️', label:'식당 · 배달',     cats:['위생·장갑', '물티슈·페이퍼', '세제·청소', '컵·수저·포장'] },
+    { key:'cafe',       icon:'☕', label:'카페 · 베이커리', cats:['컵·뚜껑', '빨대·홀더·캐리어', '포장·소품'] },
+    { key:'home',       icon:'🏠', label:'일반 가정',       cats:['화장지·티슈', '세탁·세제', '주방·청소', '위생·정리'] }
+  ];
 
   var ITEMS = [
+    /* ───── 식당 · 배달 (1차 10종) ───── */
     {
-      id:'gloves1', ord:1, cat:'위생·장갑',
+      id:'gloves1', tab:'restaurant', ord:1, cat:'위생·장갑',
       name:'코멧 손이 편한 위생장갑, 2개, 500개입',
       qtyText:'1,000매(500매×2박스)', price:10240, unit:'1장당', per:'10',
       reviews:52404, rocket:true, sub:'웰컴백 쿠폰가 · 정가 10,800원',
@@ -190,7 +216,7 @@
       url:'https://link.coupang.com/a/jOzEglAwFg', img:'img/biz-gloves-1.jpg'
     },
     {
-      id:'gloves2', ord:2, cat:'위생·장갑',
+      id:'gloves2', tab:'restaurant', ord:2, cat:'위생·장갑',
       name:'코멧 니트릴장갑 블랙, L, 100개입, 1개',
       qtyText:'100매', price:6990, unit:'1장당', per:'70',
       reviews:79180, rocket:true, sub:'18% 할인 · 정가 8,490원',
@@ -198,7 +224,7 @@
       url:'https://link.coupang.com/a/jOADQwZeHQ', img:'img/biz-gloves-2.jpg'
     },
     {
-      id:'wipes', ord:3, cat:'물티슈·페이퍼',
+      id:'wipes', tab:'restaurant', ord:3, cat:'물티슈·페이퍼',
       name:'코멧 시그니처 아기물티슈 엠보싱 캡형, 55g, 100매, 10개',
       qtyText:'1,000매(100매×10팩)', price:11690, unit:'1장당', per:'12',
       reviews:302169, rocket:true, sub:'정가 23,900원',
@@ -206,7 +232,7 @@
       url:'https://link.coupang.com/a/jOA3H23Jvw', img:'img/biz-wipes.jpg'
     },
     {
-      id:'kitchen', ord:4, cat:'물티슈·페이퍼',
+      id:'kitchen', tab:'restaurant', ord:4, cat:'물티슈·페이퍼',
       name:'크리넥스 안심 3겹 키친타올, 140매, 20개',
       qtyText:'2,800매(140매×20롤)', price:27410, unit:'1장당', per:'10',
       reviews:85739, rocket:true, sub:'',
@@ -214,7 +240,7 @@
       url:'https://link.coupang.com/a/jOAHFvuspg', img:'img/biz-kitchen.jpg'
     },
     {
-      id:'napkin', ord:5, cat:'물티슈·페이퍼',
+      id:'napkin', tab:'restaurant', ord:5, cat:'물티슈·페이퍼',
       name:'코멧 뽑아쓰는 테이블 냅킨, 흰색, 1개, 10000개입',
       qtyText:'10,000매', price:15810, unit:'1장당', per:'1.6',
       reviews:22455, rocket:true, sub:'',
@@ -222,7 +248,7 @@
       url:'https://link.coupang.com/a/jOAJJbDkjI', img:'img/biz-napkin.jpg'
     },
     {
-      id:'dishsoap', ord:6, cat:'세제·청소',
+      id:'dishsoap', tab:'restaurant', ord:6, cat:'세제·청소',
       name:'탐사 클린퐁 주방세제, 13L, 1개',
       qtyText:'13L', price:9780, unit:'1L당', per:'752',
       reviews:15465, rocket:true, sub:'',
@@ -230,7 +256,7 @@
       url:'https://link.coupang.com/a/jOALqFoTJs', img:'img/biz-dishsoap.jpg'
     },
     {
-      id:'bleach', ord:7, cat:'세제·청소',
+      id:'bleach', tab:'restaurant', ord:7, cat:'세제·청소',
       name:'크로바 대용량 파워향락스 13L, 1개',
       qtyText:'13L', price:10410, unit:'1L당', per:'801',
       reviews:1759, rocket:true, sub:'',
@@ -238,7 +264,7 @@
       url:'https://link.coupang.com/a/jOAOTjgOWa', img:'img/biz-bleach.jpg'
     },
     {
-      id:'cup', ord:8, cat:'컵·수저·포장',
+      id:'cup', tab:'restaurant', ord:8, cat:'컵·수저·포장',
       name:'탐사 스마일 종이컵 185ml, 1000개입, 1개',
       qtyText:'1,000개(185ml)', price:13490, unit:'1개당', per:'13',
       reviews:79692, rocket:true, sub:'',
@@ -246,7 +272,7 @@
       url:'https://link.coupang.com/a/jOAQ7mQOhE', img:'img/biz-cup.jpg'
     },
     {
-      id:'chopsticks', ord:9, cat:'컵·수저·포장',
+      id:'chopsticks', tab:'restaurant', ord:9, cat:'컵·수저·포장',
       name:'영수산업카멜 개별포장 대나무 젓가락, 1000개입, 1세트',
       qtyText:'1,000개입', price:23350, unit:'1개당', per:'23',
       reviews:7583, rocket:true, sub:'',
@@ -254,16 +280,181 @@
       url:'https://link.coupang.com/a/jOATcm69m0', img:'img/biz-chopsticks.jpg'
     },
     {
-      id:'rollbag', ord:10, cat:'컵·수저·포장',
+      id:'rollbag', tab:'restaurant', ord:10, cat:'컵·수저·포장',
       name:'이너홈 신선한 위생롤백 대 35cm x 45cm, 500개입, 2개',
       qtyText:'1,000매(500매×2롤)', price:14970, unit:'1장당', per:'15',
       reviews:2306, rocket:true, sub:'19% 할인 · 정가 18,560원',
       keys:'위생롤백 롤백 비닐봉투 비닐팩 포장 배달',
       url:'https://link.coupang.com/a/jOAU3Cjt0e', img:'img/biz-rollbag.jpg'
+    },
+
+    /* ───── 카페 · 베이커리 (2차 10종) ───── */
+    {
+      id:'icecup', tab:'cafe', ord:1, cat:'컵·뚜껑',
+      name:'아이팩피앤디 92파이 16온스 PET 아이스컵 국산 투명, 1박스, 1000개',
+      qtyText:'1,000개(470ml)', price:49900, unit:'1개당', per:'50',
+      reviews:1855, rocket:true, sub:'정가 57,200원',
+      keys:'아이스컵 PET컵 투명컵 16온스 470ml 냉음료 카페',
+      url:'https://link.coupang.com/a/jP5l7AuYjQ', img:'img/biz-icecup.jpg'
+    },
+    {
+      id:'papercup', tab:'cafe', ord:2, cat:'컵·뚜껑',
+      name:'커피데이 테이크아웃컵 13온스 무지종이컵 1000개 390ml, 1세트, 1000개입',
+      qtyText:'1,000개(390ml)', price:31570, unit:'1개당', per:'32',
+      reviews:1800, rocket:false, sub:'',
+      keys:'종이컵 테이크아웃컵 13온스 무지컵 카페컵',
+      url:'https://link.coupang.com/a/jP5nuqxlQG', img:'img/biz-papercup.jpg'
+    },
+    {
+      id:'domelid', tab:'cafe', ord:3, cat:'컵·뚜껑',
+      name:'아이팩피앤디 92파이 돔리드 PET 컵뚜껑 국산 투명, 1박스, 1000개, 돔 뚜껑',
+      qtyText:'1,000개', price:17900, unit:'1개당', per:'18',
+      reviews:1285, rocket:true, sub:'정가 22,800원',
+      keys:'돔리드 컵뚜껑 PET 뚜껑 아이스컵 돔',
+      url:'https://link.coupang.com/a/jP5oC8saY0', img:'img/biz-domelid.jpg'
+    },
+    {
+      id:'straw', tab:'cafe', ord:4, cat:'빨대·홀더·캐리어',
+      name:'코멧 베이직 개별포장 빨대 블랙 210 x 7 mm, 500개입, 1개',
+      qtyText:'500개입(210mm)', price:6990, unit:'1개당', per:'14',
+      reviews:4567, rocket:true, sub:'정가 9,000원',
+      keys:'빨대 개별포장 빨대 블랙 210mm',
+      url:'https://link.coupang.com/a/jP5pSiAITI', img:'img/biz-straw.jpg'
+    },
+    {
+      id:'cupholder', tab:'cafe', ord:5, cat:'빨대·홀더·캐리어',
+      name:'커피세븐 무지 컵홀더 알뜰형 121 x 104 x 58 mm, 1000개입, 1개',
+      qtyText:'1,000개입', price:14970, unit:'1개당', per:'15',
+      reviews:870, rocket:true, sub:'',
+      keys:'컵홀더 종이홀더 커피 컵홀더 카페',
+      url:'https://link.coupang.com/a/jP5q2uWV88', img:'img/biz-cupholder.jpg'
+    },
+    {
+      id:'carrier', tab:'cafe', ord:6, cat:'빨대·홀더·캐리어',
+      name:'커피세븐 2구 크라프트 무지 캐리어, 200개입, 1개',
+      qtyText:'200개입(2구)', price:15450, unit:'1개당', per:'77',
+      reviews:4519, rocket:true, sub:'정가 17,950원',
+      keys:'캐리어 2구 캐리어 크라프트 컵캐리어 카페 포장',
+      url:'https://link.coupang.com/a/jP5srk4lmS', img:'img/biz-carrier.jpg'
+    },
+    {
+      id:'deliverybag', tab:'cafe', ord:7, cat:'포장·소품',
+      name:'봉다리넷 국내제조 테이크아웃 커피봉투 2구, 200개, 1세트',
+      qtyText:'200개(2구)', price:8990, unit:'1개당', per:'45',
+      reviews:2986, rocket:true, sub:'',
+      keys:'커피봉투 테이크아웃 봉투 2구 배달 포장',
+      url:'https://link.coupang.com/a/jP5uk4Uxr2', img:'img/biz-deliverybag.jpg'
+    },
+    {
+      id:'syrup_pump', tab:'cafe', ord:8, cat:'포장·소품',
+      name:'1883 카페 용품 시럽펌프(루틴/10ml), 1개',
+      qtyText:'1개(10ml)', price:5990, unit:'1개당', per:'5,990',
+      reviews:1141, rocket:false, sub:'',
+      keys:'시럽펌프 시럽 펌프 1883 카페 소품',
+      url:'https://link.coupang.com/a/jP5vkllup2', img:'img/biz-syrup-pump.jpg'
+    },
+    {
+      id:'waxpaper', tab:'cafe', ord:9, cat:'포장·소품',
+      name:'유티 베이킹 포장 코팅 크라프트 왁스 페이퍼 브라운 38 x 28 cm, 1개입, 100개',
+      qtyText:'100매(38×28cm)', price:6900, unit:'1매당', per:'69',
+      reviews:1706, rocket:true, sub:'',
+      keys:'왁스페이퍼 유산지 베이킹 포장지 크라프트',
+      url:'https://link.coupang.com/a/jP5wdBl16O', img:'img/biz-waxpaper.jpg'
+    },
+    {
+      id:'cafe_napkin', tab:'cafe', ord:10, cat:'포장·소품',
+      name:'월드몰 칵테일냅킨 갈색 2200매입 1박스, 2200개입, 1개',
+      qtyText:'2,200매', price:9900, unit:'1매당', per:'4.5',
+      reviews:2259, rocket:false, sub:'',
+      keys:'냅킨 칵테일냅킨 업소용 냅킨 갈색 카페',
+      url:'https://link.coupang.com/a/jP5xi2vp48', img:'img/biz-cafe-napkin.jpg'
+    },
+
+    /* ───── 일반 가정 (2차 10종) ───── */
+    {
+      id:'toiletpaper', tab:'home', ord:1, cat:'화장지·티슈',
+      name:'코멧 순백 3겹 라벤더 바닐라 롤화장지, 30m, 30개입, 1개',
+      qtyText:'30롤(30m)', price:11990, unit:'1롤당', per:'400',
+      reviews:979412, rocket:true, sub:'정가 19,900원',
+      keys:'화장지 두루마리 휴지 롤화장지 30롤',
+      url:'https://link.coupang.com/a/jP5ypRbUuO', img:'img/biz-toiletpaper.jpg'
+    },
+    {
+      id:'kitchentowel', tab:'home', ord:2, cat:'화장지·티슈',
+      name:'코멧 깨끗한 천연펄프 키친타올 롤형 3겹160매, 12롤, 1개',
+      qtyText:'1,920매(160매×12롤)', price:10990, unit:'1장당', per:'6',
+      reviews:68547, rocket:true, sub:'정가 13,500원',
+      keys:'키친타올 키친타월 주방타올 롤형 3겹',
+      url:'https://link.coupang.com/a/jP5zxl4M0a', img:'img/biz-kitchentowel.jpg'
+    },
+    {
+      id:'wetwipes', tab:'home', ord:3, cat:'화장지·티슈',
+      name:'탐사 클래식 물티슈 캡형, 100매, 10개',
+      qtyText:'1,000매(100매×10팩)', price:7890, unit:'1매당', per:'8',
+      reviews:336918, rocket:true, sub:'정가 10,400원',
+      keys:'물티슈 캡형 물티슈 가정용 100매',
+      url:'https://link.coupang.com/a/jP5IQWssoK', img:'img/biz-wetwipes.jpg'
+    },
+    {
+      id:'laundry', tab:'home', ord:4, cat:'세탁·세제',
+      name:'줌 베이직 베이킹소다 담은 액체세탁 세제, 20L, 1개입, 1개',
+      qtyText:'20L', price:15990, unit:'1L당', per:'800',
+      reviews:139140, rocket:true, sub:'정가 24,900원',
+      keys:'세탁세제 액체세제 대용량 20L 베이킹소다',
+      url:'https://link.coupang.com/a/jP5AF2tMce', img:'img/biz-laundry.jpg'
+    },
+    {
+      id:'softener', tab:'home', ord:5, cat:'세탁·세제',
+      name:'피죤 레귤러 섬유유연제 핑크로즈 본품, 20L, 1개',
+      qtyText:'20L', price:25470, unit:'1L당', per:'1,274',
+      reviews:334281, rocket:true, sub:'정가 38,200원',
+      keys:'섬유유연제 대용량 20L 피죤 핑크로즈',
+      url:'https://link.coupang.com/a/jP5BZ05EQe', img:'img/biz-softener.jpg'
+    },
+    {
+      id:'zipperbag', tab:'home', ord:6, cat:'주방·청소',
+      name:'코멧 더블 지퍼백, 소(S), 120개입, 1개',
+      qtyText:'120매(소)', price:6690, unit:'1매당', per:'56',
+      reviews:12759, rocket:true, sub:'정가 10,800원',
+      keys:'지퍼백 코멧 지퍼백 소형 120개',
+      url:'https://link.coupang.com/a/jP5C0SXm0a', img:'img/biz-zipperbag.jpg'
+    },
+    {
+      id:'scrubber', tab:'home', ord:7, cat:'주방·청소',
+      name:'코멧 강력한 울스텐 수세미, 20개, 1개입',
+      qtyText:'20개', price:10650, unit:'1개당', per:'533',
+      reviews:5948, rocket:true, sub:'정가 17,000원',
+      keys:'수세미 울스텐 수세미 20개 설거지',
+      url:'https://link.coupang.com/a/jP5Ebs0X9w', img:'img/biz-scrubber.jpg'
+    },
+    {
+      id:'dishcloth', tab:'home', ord:8, cat:'주방·청소',
+      name:'루아르모 물먹는 극세사 요술행주 랜덤발송, 16 x 27 cm, 10개',
+      qtyText:'10개(16×27cm)', price:3800, unit:'1개당', per:'380',
+      reviews:19825, rocket:false, sub:'',
+      keys:'행주 요술행주 극세사 행주 10개',
+      url:'https://link.coupang.com/a/jP5FrMsA4y', img:'img/biz-dishcloth.jpg'
+    },
+    {
+      id:'drain', tab:'home', ord:9, cat:'위생·정리',
+      name:'블루무역 배수구 거름망, 200개입, 1세트',
+      qtyText:'200매(1세트)', price:2850, unit:'1매당', per:'14',
+      reviews:27416, rocket:true, sub:'',
+      keys:'거름망 싱크대 거름망 배수구 거름망 음식물',
+      url:'https://link.coupang.com/a/jP5Ob0p6d2', img:'img/biz-drain.jpg'
+    },
+    {
+      id:'sanitarybag', tab:'home', ord:10, cat:'위생·정리',
+      name:'크린랩 롤백 25cm x 35cm, 중(M), 500개입, 1개',
+      qtyText:'500매(25×35cm)', price:7790, unit:'1매당', per:'16',
+      reviews:72250, rocket:true, sub:'정가 10,690원',
+      keys:'롤백 위생롤백 위생백 크린랩 500매',
+      url:'https://link.coupang.com/a/jP5HIAYC96', img:'img/biz-sanitarybag.jpg'
     }
   ];
 
-  var state = { cat:'전체', sort:'cat', q:'' };
+  var state = { tab:'restaurant', cat:'전체', sort:'cat', q:'' };
+  var tabsEl = document.getElementById('tabs');
   var listEl = document.getElementById('list');
   var chipsEl = document.getElementById('chips');
   var sortsEl = document.getElementById('sorts');
@@ -285,15 +476,37 @@
     if(!storeOK) return;
     try { if(on) localStorage.setItem('biz_chk_' + id, '1'); else localStorage.removeItem('biz_chk_' + id); } catch(e){}
   }
+  function tabDef(key){
+    for(var i=0;i<TABS.length;i++){ if(TABS[i].key === key) return TABS[i]; }
+    return TABS[0];
+  }
+  function tabItems(key){
+    return ITEMS.filter(function(it){ return it.tab === key; });
+  }
 
-  /* chips */
-  CATS.forEach(function(c){
+  /* top tabs */
+  TABS.forEach(function(t){
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip' + (c === '전체' ? ' on' : '');
-    b.setAttribute('data-cat', c); b.textContent = c;
-    b.setAttribute('aria-pressed', c === '전체' ? 'true' : 'false');
-    chipsEl.appendChild(b);
+    b.type = 'button'; b.className = 'tab' + (t.key === state.tab ? ' on' : '');
+    b.setAttribute('role','tab'); b.setAttribute('data-tab', t.key);
+    b.setAttribute('aria-selected', t.key === state.tab ? 'true' : 'false');
+    b.innerHTML = '<span aria-hidden="true">' + t.icon + '</span>' + esc(t.label) +
+      '<span class="cnt">' + tabItems(t.key).length + '</span>';
+    tabsEl.appendChild(b);
   });
+
+  /* chips for the active tab */
+  function buildChips(){
+    var cats = ['전체'].concat(tabDef(state.tab).cats);
+    chipsEl.innerHTML = '';
+    cats.forEach(function(c){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip' + (c === state.cat ? ' on' : '');
+      b.setAttribute('data-cat', c); b.textContent = c;
+      b.setAttribute('aria-pressed', c === state.cat ? 'true' : 'false');
+      chipsEl.appendChild(b);
+    });
+  }
 
   function cardHTML(it){
     var checked = getChk(it.id);
@@ -329,13 +542,14 @@
 
   function filtered(){
     var q = state.q.trim().toLowerCase();
+    var order = tabDef(state.tab).cats;
     var list = ITEMS.filter(function(it){
+      if(it.tab !== state.tab) return false;
       if(state.cat !== '전체' && it.cat !== state.cat) return false;
       if(!q) return true;
       var hay = (it.name + ' ' + it.qtyText + ' ' + it.cat + ' ' + (it.keys || '')).toLowerCase();
       return hay.indexOf(q) !== -1;
     });
-    var order = CATS.slice(1);
     list.sort(function(a, b){
       if(state.sort === 'price') return a.price - b.price || a.ord - b.ord;
       if(state.sort === 'review') return b.reviews - a.reviews || a.ord - b.ord;
@@ -353,13 +567,26 @@
 
   function render(){
     var list = filtered();
-    resultLine.textContent = '표시 ' + list.length + '종 / 전체 ' + ITEMS.length + '종';
+    var t = tabDef(state.tab);
+    resultLine.textContent = '표시 ' + list.length + '종 / ' + t.label + ' ' + tabItems(state.tab).length + '종 · 전체 ' + ITEMS.length + '종';
     if(!list.length){
       listEl.innerHTML = '<p class="empty">검색 결과가 없습니다.<br>다른 키워드나 카테고리로 찾아보세요.</p>';
       return;
     }
     listEl.innerHTML = list.map(cardHTML).join('');
   }
+
+  tabsEl.addEventListener('click', function(e){
+    var b = e.target.closest('.tab'); if(!b) return;
+    var key = b.getAttribute('data-tab');
+    if(key === state.tab) return;
+    state.tab = key; state.cat = '전체';
+    Array.prototype.forEach.call(tabsEl.querySelectorAll('.tab'), function(x){
+      var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    buildChips();
+    render();
+  });
 
   chipsEl.addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if(!b) return;
@@ -399,6 +626,7 @@
     updateCount();
   });
 
+  buildChips();
   updateCount();
   render();
 })();
