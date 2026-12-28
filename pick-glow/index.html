@@ -30,6 +30,8 @@
   --coupang-soft: #FDECEC;
   --naver: #029E48;
   --naver-soft: #E8F8EE;
+  --hotel: #1463FF;
+  --hotel-soft: #EAF1FF;
   --discount: #DC2626;
   --shadow: 0 4px 16px rgba(28, 25, 23, 0.06);
 }
@@ -50,6 +52,8 @@
     --coupang-soft: #3C1B1B;
     --naver: #4ADE80;
     --naver-soft: #143622;
+    --hotel: #7DB0FF;
+    --hotel-soft: #12233F;
     --discount: #F87171;
     --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
   }
@@ -174,6 +178,38 @@ h1 {
   font-weight: 700;
   color: var(--accent);
   flex-shrink: 0;
+}
+
+/* Banner Row (biz-supply + hotels side by side) */
+.banner-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.banner-row .biz-banner {
+  margin-bottom: 0;
+  padding: 12px 14px;
+  gap: 8px;
+}
+
+.biz-banner.hotel-banner {
+  background: var(--hotel-soft);
+  border-color: var(--hotel);
+}
+
+.biz-banner.hotel-banner .biz-banner-title,
+.biz-banner.hotel-banner .biz-banner-arrow {
+  color: var(--hotel);
+}
+
+@media (max-width: 520px) {
+  .banner-row { gap: 8px; }
+  .banner-row .biz-banner { padding: 10px 11px; gap: 5px; min-height: 68px; border-radius: 14px; }
+  .banner-row .biz-banner-title { font-size: 13.5px; line-height: 1.32; }
+  .banner-row .biz-banner-sub { font-size: 11.5px; line-height: 1.38; }
+  .banner-row .biz-banner-arrow { font-size: 16px; }
 }
 
 /* Channel Tabs */
@@ -585,13 +621,22 @@ h1 {
     <div class="hero-art" style="font-size:44px;display:flex;align-items:center;justify-content:center;" aria-hidden="true">🛍️</div>
   </header>
 
-  <a class="biz-banner" href="https://olivejuice1250-gif.github.io/homecafe-note/biz-supply/" target="_blank" rel="noopener">
-    <span class="biz-banner-text">
-      <span class="biz-banner-title">🏪 사장님·대용량 비품 단가표 보기</span>
-      <span class="biz-banner-sub">위생장갑·물티슈·세제·종이컵 장당/개당 최저가</span>
-    </span>
-    <span class="biz-banner-arrow" aria-hidden="true">→</span>
-  </a>
+  <div class="banner-row">
+    <a class="biz-banner" href="https://olivejuice1250-gif.github.io/homecafe-note/biz-supply/" target="_blank" rel="noopener">
+      <span class="biz-banner-text">
+        <span class="biz-banner-title">🏪 사장님·대용량 비품 단가표 보기</span>
+        <span class="biz-banner-sub">위생장갑·물티슈·세제·종이컵 장당/개당 최저가</span>
+      </span>
+      <span class="biz-banner-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="biz-banner hotel-banner" href="https://olivejuice1250-gif.github.io/homecafe-note/hotels/" target="_blank" rel="noopener">
+      <span class="biz-banner-text">
+        <span class="biz-banner-title">🏨 인기 호텔 100곳 비교표</span>
+        <span class="biz-banner-sub">아시아 10개 도시 · 네이버 여행 커넥트 최저가</span>
+      </span>
+      <span class="biz-banner-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
 
   <nav class="channel-tabs" role="tablist" aria-label="채널 선택">
     <button class="tab-btn" role="tab" aria-selected="true" data-tab="self">✨ 자사몰 5종</button>
@@ -637,7 +682,8 @@ h1 {
 
   <footer class="notice">
     · 본 페이지는 픽 글로우(Pick Glow) 상품 비교 및 큐레이션 안내용이며, 건강기능식품은 질병의 예방·치료를 위한 의약품이 아닙니다.<br>
-    · 쿠팡 파트너스, 네이버 쇼핑·여행 커넥트, 링크프라이스 등 제휴 링크를 통한 구매·예약 시 일정액의 수수료를 제공받을 수 있습니다.
+    · 쿠팡 파트너스, 네이버 쇼핑·여행 커넥트, 링크프라이스 등 제휴 링크를 통한 구매·예약 시 일정액의 수수료를 제공받을 수 있습니다.<br>
+    · #21 아시아 인기 호텔 100곳 비교표는 네이버 브랜드 커넥트(여행 커넥트) 활동의 일환으로, 예약 발생 시 일정액의 수수료(4%)를 제공받습니다.
   </footer>
 </div>
 
@@ -832,6 +878,12 @@ document.querySelectorAll('.qty-btn').forEach(btn => {
 });
 
 const DEALS = [
+  { num:'26', mall:'쿠팡', mallLabel:'쿠팡', title:'월드몰 칵테일냅킨 갈색 2,200매', price:'9,900원', desc:'카페·업소용 갈색 냅킨 · 매당 4.5원 · 리뷰 2,259', url:'https://link.coupang.com/a/jP5xi2vp48', img:'img/biz-cafe-napkin.jpg' },
+  { num:'25', mall:'쿠팡', mallLabel:'쿠팡', title:'아이팩피앤디 92파이 16온스 PET 아이스컵 1,000개', price:'49,900원', desc:'카페 아이스컵 470ml 투명 PET · 개당 50원 · 정가 57,200원 · 리뷰 1,855 · 로켓배송 · 13% 할인', url:'https://link.coupang.com/a/jP5l7AuYjQ', img:'img/biz-icecup.jpg' },
+  { num:'24', mall:'쿠팡', mallLabel:'쿠팡', title:'봉다리넷 국내제조 테이크아웃 커피봉투 2구 200개', price:'8,990원', desc:'카페 테이크아웃 2구 봉투 · 개당 45원 · 리뷰 2,986 · 로켓배송', url:'https://link.coupang.com/a/jP5uk4Uxr2', img:'img/biz-deliverybag.jpg' },
+  { num:'23', mall:'쿠팡', mallLabel:'쿠팡', title:'커피세븐 2구 크라프트 무지 캐리어 200개입', price:'15,450원', desc:'카페 2구 크라프트 캐리어 · 개당 77원 · 정가 17,950원 · 리뷰 4,519 · 로켓배송 · 14% 할인', url:'https://link.coupang.com/a/jP5srk4lmS', img:'img/biz-carrier.jpg' },
+  { num:'22', mall:'쿠팡', mallLabel:'쿠팡', title:'코멧 베이직 개별포장 빨대 블랙 500개입', price:'6,990원', desc:'카페 개별포장 빨대 210×7mm · 개당 14원 · 정가 9,000원 · 리뷰 4,567 · 로켓배송 · 22% 할인', url:'https://link.coupang.com/a/jP5pSiAITI', img:'img/biz-straw.jpg' },
+  { num:'21', mall:'네이버', mallLabel:'여행 · 네이버', title:'아시아 인기 호텔 100곳 가격 비교표', price:'100곳 비교표', desc:'오사카·도쿄·후쿠오카·서울·다낭·나트랑·방콕·타이베이·홍콩·상하이 · 네이버 여행 커넥트 수수료 4%', url:'https://olivejuice1250-gif.github.io/homecafe-note/hotels/', img:'img/hotel-osaka-06.jpg', cta:'호텔 비교표 보기' },
   { num:'20', mall:'네이버', mallLabel:'네이버', title:'베러베스트 블랜드 원두커피 500g / 1kg', price:'18,500원~', desc:'당일 로스팅 · 홀빈/분쇄 선택 · 평점 4.89 (리뷰 86,900) · 1kg 옵션 선택 가능 · 20% 할인', url:'https://naver.me/x3cE3p19', img:'img/betterbest-coffee.jpg' },
   { num:'19', mall:'네이버', mallLabel:'여행 · 네이버', title:'오사카·교토·고베 2박 3일 풀패키지 (교원투어 여행이지)', price:'759,050원', desc:'2027.01.18 출발확정 · 온천호텔 · 교토 노면전차 · 아라시야마 · 고베 야경 · Npay 최대 37,952원 적립 · 5% 할인', url:'https://naver.me/5bCfsn1X', img:'img/osaka-trip.jpg' },
   { num:'18', mall:'쿠팡', mallLabel:'쿠팡', title:'킨더 부에노 미니 97g', price:'3,980원', desc:'헤이즐넛 크림 웨하스 미니 초콜릿 · 개별포장 · 리뷰 4,049 · 로켓배송 · 32% 할인', url:'https://link.coupang.com/a/jBtPtY2pG0', img:'img/choco-2.jpg' },
@@ -919,7 +971,7 @@ function renderDeals() {
     buy.href = d.url;
     buy.target = '_blank';
     buy.rel = 'noopener';
-    buy.textContent = '특가 보러가기';
+    buy.textContent = d.cta || '특가 보러가기';
     bottom.append(priceGroup, buy);
     card.append(top, bottom);
     dealsGrid.append(card);
