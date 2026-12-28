@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="오사카·도쿄·후쿠오카·서울 인기 호텔 40곳의 1박 최저가 비교표. 네이버 여행 커넥트 예약 링크로 바로 이동하며, 성급·평점·지역별 검색과 찜 기능을 제공합니다.">
+<title>한·일 호텔 40곳 비교표</title>
+<style>
+  :root{
+    --ground:#F5F6F8; --card:#FFFFFF; --fill:#F0F2F5;
+    --text:#111214; --quiet:#5D636D; --faint:#949AA3;
+    --key:#111318; --on-key:#FFFFFF;
+    --line:rgba(17,19,24,.08);
+    --accent:#1463FF; --accent-soft:rgba(20,99,255,.10);
+    --star:#B26A00; --star-soft:rgba(178,106,0,.12);
+    --heart:#E0245E; --heart-soft:rgba(224,36,94,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#0F1013; --card:#1A1C21; --fill:rgb(255 255 255 / .07);
+      --text:#F3F4F6; --quiet:#B3B8C2; --faint:#7C828D;
+      --key:#F3F4F6; --on-key:#111214;
+      --line:rgba(255,255,255,.08);
+      --accent:#7DB0FF; --accent-soft:rgba(125,176,255,.14);
+      --star:#FFC46B; --star-soft:rgba(255,196,107,.14);
+      --heart:#FF6B92; --heart-soft:rgba(255,107,146,.14);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--ground); color:var(--text);
+    font-family:Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:18px 16px calc(36px + env(safe-area-inset-bottom));}
+
+  /* header */
+  .title-row{display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px;}
+  h1{margin:0; font-size:22px; font-weight:800; letter-spacing:-.02em; line-height:1.25;}
+  .date-badge{font-size:12px; font-weight:700; color:var(--quiet); background:var(--fill); border-radius:999px; padding:5px 10px; line-height:1.2;}
+  .scope{margin:7px 0 0; font-size:13.5px; color:var(--quiet); line-height:1.5;}
+  .scope b{color:var(--text); font-weight:700;}
+  .top-note{margin:8px 0 0; font-size:12px; color:var(--quiet); line-height:1.5;}
+
+  /* controls */
+  .controls{padding:12px 0 6px;}
+  .search-row{position:relative;}
+  #q{
+    width:100%; height:46px; border:0; border-radius:12px;
+    background:var(--card); color:var(--text);
+    font:inherit; font-size:15px; padding:0 14px 0 40px;
+    outline:none; appearance:none; box-shadow:0 0 0 1px var(--line) inset;
+  }
+  #q::placeholder{color:var(--faint)}
+  #q:focus{box-shadow:0 0 0 2px var(--key) inset}
+  #q::-webkit-search-cancel-button{-webkit-appearance:none}
+  .search-ico{position:absolute; left:14px; top:50%; width:18px; height:18px; margin-top:-9px; color:var(--quiet); pointer-events:none;}
+
+  /* city tabs */
+  .tabs{
+    position:sticky; top:0; z-index:6; display:flex; gap:8px;
+    overflow-x:auto; margin:10px -16px 0; padding:6px 16px 6px;
+    background:var(--ground); scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    appearance:none; border:0; background:var(--fill); color:var(--text);
+    font:inherit; font-size:14.5px; font-weight:800; height:44px; padding:0 15px;
+    border-radius:999px; white-space:nowrap; cursor:pointer; flex:0 0 auto;
+    display:inline-flex; align-items:center; gap:6px;
+    transition:transform .12s ease-out, background .12s ease-out, color .12s ease-out;
+  }
+  .tab.on{background:var(--key); color:var(--on-key);}
+  .tab:active{transform:scale(.97)}
+  .tab .cnt{font-size:12px; font-weight:700; opacity:.65;}
+  .tab.on .cnt{opacity:.85}
+
+  .toolrow{display:flex; flex-wrap:wrap; align-items:center; gap:8px 8px; margin-top:6px;}
+  .sorts{display:flex; gap:6px; flex-wrap:wrap;}
+  .sort, .favfilter{
+    appearance:none; border:0; background:var(--fill); color:var(--text);
+    font:inherit; font-size:13px; font-weight:700; height:44px; padding:0 14px;
+    border-radius:999px; white-space:nowrap; cursor:pointer; flex:0 0 auto;
+    display:inline-flex; align-items:center; gap:6px;
+    transition:transform .12s ease-out, background .12s ease-out, color .12s ease-out;
+  }
+  .sort.on{background:var(--key); color:var(--on-key);}
+  .favfilter{margin-left:auto;}
+  .favfilter .hrt{color:var(--heart); font-size:14px; line-height:1;}
+  .favfilter.on{background:var(--heart-soft); color:var(--heart); box-shadow:0 0 0 1.5px var(--heart) inset;}
+  .sort:active, .favfilter:active, .buy:active{transform:scale(.97)}
+  .result-line{margin:8px 0 0; font-size:12.5px; color:var(--quiet); line-height:1.5;}
+  .result-line b{color:var(--text); font-weight:800;}
+
+  /* list */
+  .list{display:grid; grid-template-columns:1fr; gap:14px; margin-top:10px;}
+  @media (min-width:720px){ .list{grid-template-columns:1fr 1fr;} }
+
+  .card{
+    background:var(--card); border-radius:20px; overflow:hidden; min-width:0;
+    display:flex; flex-direction:column; box-shadow:0 0 0 1px var(--line);
+  }
+  .ph{position:relative; aspect-ratio:16 / 10; background:var(--fill); overflow:hidden;}
+  .ph img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;}
+  .ph.noimg{background:linear-gradient(135deg, var(--fill) 0%, var(--ground) 100%);}
+  .ph.noimg::after{
+    content:attr(data-fallback); position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:15px; font-weight:800; color:var(--quiet); text-align:center; padding:0 16px;
+  }
+  .ph[data-city="osaka"].noimg{background:linear-gradient(135deg,#FFE9DC,#FFD3BD);}
+  .ph[data-city="tokyo"].noimg{background:linear-gradient(135deg,#E4E9FF,#CDD7FF);}
+  .ph[data-city="fukuoka"].noimg{background:linear-gradient(135deg,#DFF4EC,#C4EADB);}
+  .ph[data-city="seoul"].noimg{background:linear-gradient(135deg,#F1E4FF,#DFC9FF);}
+  @media (prefers-color-scheme: dark){
+    .ph[data-city="osaka"].noimg{background:linear-gradient(135deg,#4A2C1C,#2B1810);}
+    .ph[data-city="tokyo"].noimg{background:linear-gradient(135deg,#1E2A55,#121A36);}
+    .ph[data-city="fukuoka"].noimg{background:linear-gradient(135deg,#173F32,#0E2620);}
+    .ph[data-city="seoul"].noimg{background:linear-gradient(135deg,#3A2357,#231436);}
+  }
+  .star-badge{
+    position:absolute; left:10px; top:10px; display:inline-flex; align-items:center; gap:3px;
+    background:rgba(12,14,18,.72); color:#fff; font-size:12px; font-weight:800;
+    padding:6px 10px; border-radius:999px; line-height:1; backdrop-filter:blur(6px);
+  }
+  .star-badge .st{color:#FFC24D; font-size:12px;}
+  .fav{
+    position:absolute; right:8px; top:8px; width:44px; height:44px; border:0; border-radius:999px;
+    background:rgba(12,14,18,.55); color:#fff; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; padding:0; backdrop-filter:blur(6px);
+    transition:transform .12s ease-out, background .12s ease-out, color .12s ease-out;
+  }
+  .fav svg{width:22px; height:22px; display:block;}
+  .fav .fill{display:none;}
+  .fav.on{background:rgba(255,255,255,.94); color:var(--heart);}
+  .fav.on .line{display:none;}
+  .fav.on .fill{display:block;}
+  .fav:active{transform:scale(.92)}
+
+  .body{padding:13px 15px 15px; display:flex; flex-direction:column; flex:1; min-width:0;}
+  .name{margin:0; font-size:16px; font-weight:800; line-height:1.35; letter-spacing:-.01em; text-wrap:balance;}
+  .meta{margin:5px 0 0; font-size:12.5px; color:var(--quiet); line-height:1.45;}
+  .meta .dot{margin:0 4px; color:var(--faint);}
+  .meta .rt{font-weight:700; color:var(--text);}
+  .price-row{display:flex; align-items:flex-end; gap:10px; margin-top:auto; padding-top:12px;}
+  .price{margin:0; display:flex; flex-direction:column; gap:1px; min-width:0; flex:1;}
+  .plabel{font-size:11.5px; font-weight:700; color:var(--quiet); line-height:1.25;}
+  .pval{display:flex; align-items:baseline; gap:2px; flex-wrap:wrap;}
+  .pnum{font-size:25px; font-weight:800; line-height:1.1; letter-spacing:-.02em; color:var(--text);}
+  .pwon{font-size:14px; font-weight:700; color:var(--quiet);}
+  .ptbd{font-size:16px; font-weight:800; color:var(--accent); line-height:1.3;}
+  .ptbd-sub{font-size:11.5px; color:var(--quiet); font-weight:600;}
+  .buy{
+    display:inline-flex; align-items:center; justify-content:center; gap:4px;
+    height:44px; padding:0 16px; flex:0 0 auto;
+    border-radius:12px; background:var(--key); color:var(--on-key);
+    text-decoration:none; font-size:13.5px; font-weight:800; letter-spacing:-.01em;
+    transition:transform .12s ease-out;
+  }
+  .buy .arr{font-size:15px; line-height:1;}
+
+  .empty{padding:34px 8px; text-align:center; color:var(--quiet); font-size:14px; line-height:1.7;}
+  .empty b{color:var(--text);}
+
+  /* footer */
+  .ftc{
+    margin:22px 0 0; padding:13px 14px; border-radius:14px;
+    background:var(--fill); color:var(--text); font-size:12.5px; line-height:1.6; font-weight:500;
+  }
+  .ftc b{font-weight:800;}
+  .footnote{margin:10px 0 0; font-size:12px; color:var(--quiet); line-height:1.6; text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-row">
+      <h1>한·일 인기 호텔 40곳 가격 비교표</h1>
+      <span class="date-badge">2026.12.28 기준 · 네이버 여행 커넥트</span>
+    </div>
+    <p class="scope"><b>오사카 · 도쿄 · 후쿠오카 · 서울</b> 인기 호텔 40곳의 1박 최저가를 한 화면에서 비교하고 네이버 여행 커넥트로 바로 예약하세요.</p>
+    <p class="top-note">가격은 네이버 여행 커넥트 기준 시작가(2026.12.28)이며, 날짜·인원·예약처에 따라 실시간 변동됩니다.</p>
+  </header>
+
+  <div class="controls">
+    <div class="search-row">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="호텔명·지역 검색 (긴자, 난바, 신주쿠…)" aria-label="호텔명·지역 검색">
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="도시 탭"></div>
+    <div class="toolrow">
+      <div class="sorts" id="sorts" role="group" aria-label="정렬">
+        <button type="button" class="sort on" data-sort="price_asc" aria-pressed="true">가격 낮은 순</button>
+        <button type="button" class="sort" data-sort="price_desc" aria-pressed="false">가격 높은 순</button>
+        <button type="button" class="sort" data-sort="star_desc" aria-pressed="false">성급 높은 순</button>
+      </div>
+      <button type="button" class="favfilter" id="favFilter" aria-pressed="false"><span class="hrt" aria-hidden="true">♥</span>찜한 곳만 <span id="favCount">0</span></button>
+    </div>
+    <p class="result-line" id="resultLine"></p>
+  </div>
+
+  <section class="list" id="list" aria-live="polite"></section>
+
+  <p class="ftc"><b>이 페이지는 네이버 브랜드 커넥트(여행 커넥트) 활동의 일환으로, 예약 발생 시 일정액의 수수료를 제공받습니다.</b> 표시 가격은 2026.12.28 캡처 기준 1박 시작가이며 실제 결제 금액은 아닙니다. 날짜·인원·객실·예약처에 따라 요금이 달라지므로 예약 전 네이버 페이지에서 최종 금액을 확인해 주세요.</p>
+  <p class="footnote">서울·후쿠오카·오사카 30곳은 캡처 시작가 표시 · 도쿄 10곳은 캡처 가격이 없어 '실시간 최저가 확인'으로 표기<br>호텔 정보(성급·평점·지역)는 네이버 호텔 페이지 기준입니다.</p>
+</div>
+
+<script>
+(function(){
+  var TABS = [
+    { key:'osaka',   icon:'🇯🇵', label:'오사카',   en:'Osaka' },
+    { key:'tokyo',   icon:'🇯🇵', label:'도쿄',     en:'Tokyo' },
+    { key:'fukuoka', icon:'🇯🇵', label:'후쿠오카', en:'Fukuoka' },
+    { key:'seoul',   icon:'🇰🇷', label:'서울',     en:'Seoul' }
+  ];
+
+  var HOTELS = [
+  {
+    "id": "osaka-01",
+    "city": "osaka",
+    "ord": 1,
+    "name": "칸데오 호텔 오사카 난바",
+    "nameEn": "Candeo Hotels Osaka Namba",
+    "star": 4,
+    "area": "오사카 · 난바",
+    "rating": 8.7,
+    "reviews": 6634,
+    "price": 126736,
+    "url": "https://naver.me/GmpTGbNK",
+    "img": "img/osaka-01.jpg",
+    "keys": "namba candeo 2-2-5 Higashishinsaibashi, Chuo"
+  },
+  {
+    "id": "osaka-02",
+    "city": "osaka",
+    "ord": 2,
+    "name": "호텔한큐레스파이어오사카",
+    "nameEn": "Hotel Hankyu Respire Osaka",
+    "star": 4,
+    "area": "오사카 · 우메다",
+    "rating": 8.9,
+    "reviews": 15283,
+    "price": 157419,
+    "url": "https://naver.me/GjyNK6D6",
+    "img": "img/osaka-02.jpg",
+    "keys": "umeda hankyu respire 1-1 Ofukacho"
+  },
+  {
+    "id": "osaka-03",
+    "city": "osaka",
+    "ord": 3,
+    "name": "KOKO 호텔 오사카 난바 센니치마에",
+    "nameEn": "Koko Hotel Osaka Namba Sennichimae",
+    "star": 3,
+    "area": "오사카 · 난바",
+    "rating": 8.7,
+    "reviews": 1353,
+    "price": 84046,
+    "url": "https://naver.me/FvTp8E5B",
+    "img": "img/osaka-03.jpg",
+    "keys": "sennichimae koko namba 千日前１丁目３−５"
+  },
+  {
+    "id": "osaka-04",
+    "city": "osaka",
+    "ord": 4,
+    "name": "APA 호텔 & 리조트 오사카 난바 역앞 타워",
+    "nameEn": "APA Hotel & Resort〈Osaka Namba Ekimae Tower〉",
+    "star": 3,
+    "area": "오사카 · 난바",
+    "rating": 8.4,
+    "reviews": 5249,
+    "price": 68037,
+    "url": "https://naver.me/xzHNzxCD",
+    "img": "img/osaka-04.jpg",
+    "keys": "namba eki mae apa tower 1-2-13 Minatomachi, Naniwa-ku"
+  },
+  {
+    "id": "osaka-05",
+    "city": "osaka",
+    "ord": 5,
+    "name": "온야도 노노 난바 내추럴 핫 스프링",
+    "nameEn": "Onyado Nono Namba Natural Hot Spring",
+    "star": 4,
+    "area": "오사카 · 난바",
+    "rating": 9.0,
+    "reviews": 3878,
+    "price": 197441,
+    "url": "https://naver.me/5Z1Q5Jru",
+    "img": "img/osaka-05.jpg",
+    "keys": "namba onyado nono 1-4-18 Nipponbashi, Chuo-ku, Namba"
+  },
+  {
+    "id": "osaka-06",
+    "city": "osaka",
+    "ord": 6,
+    "name": "소테츠 그랜드 프레사 오사카 - 난바",
+    "nameEn": "Sotetsu Grand Fresa Osaka-Namba",
+    "star": 3,
+    "area": "오사카 · 난바",
+    "rating": 8.8,
+    "reviews": 6858,
+    "price": 66703,
+    "url": "https://naver.me/G8fFis0v",
+    "img": "img/osaka-06.jpg",
+    "keys": "namba sotetsu grand fresa 1-1-13 Nipponbashi, Chuo-ku"
+  },
+  {
+    "id": "osaka-07",
+    "city": "osaka",
+    "ord": 7,
+    "name": "도미 인 프리미엄 난바 내추럴 핫 스프링",
+    "nameEn": "Dormy Inn Premium Namba Natural Hot Spring",
+    "star": 4,
+    "area": "오사카 · 난바",
+    "rating": 8.7,
+    "reviews": 3415,
+    "price": 97387,
+    "url": "https://naver.me/FriQg71a",
+    "img": "img/osaka-07.jpg",
+    "keys": "namba dormy inn premium 2-14-23 Shimanouchi Chuo-ku"
+  },
+  {
+    "id": "osaka-08",
+    "city": "osaka",
+    "ord": 8,
+    "name": "난바 오리엔탈 호텔",
+    "nameEn": "Namba Oriental Hotel",
+    "star": 3,
+    "area": "오사카 · 난바",
+    "rating": 8.8,
+    "reviews": 4370,
+    "price": 132072,
+    "url": "https://naver.me/FriQg7F2",
+    "img": "img/osaka-08.jpg",
+    "keys": "namba oriental 2-8-17, Sennichi-Mae"
+  },
+  {
+    "id": "osaka-09",
+    "city": "osaka",
+    "ord": 9,
+    "name": "칸데오 호텔 오사카 더 타워",
+    "nameEn": "Candeo Hotels Osaka The Tower",
+    "star": 5,
+    "area": "오사카 · 우메다",
+    "rating": 9.0,
+    "reviews": 3718,
+    "price": 158753,
+    "url": "https://naver.me/FKGWb5sy",
+    "img": "img/osaka-09.jpg",
+    "keys": "dojimahama candeo the tower 1-1-27 Dojimahama, Kita-ku"
+  },
+  {
+    "id": "osaka-10",
+    "city": "osaka",
+    "ord": 10,
+    "name": "호텔 비슈치오 오사카",
+    "nameEn": "Hotel Vischio Osaka",
+    "star": 4,
+    "area": "오사카 · 우메다",
+    "rating": 9.1,
+    "reviews": 3496,
+    "price": 106725,
+    "url": "https://naver.me/G3vq98tx",
+    "img": "img/osaka-10.jpg",
+    "keys": "umeda vischio shin-osaka 2-4-10 Shibata, Kita-ku"
+  },
+  {
+    "id": "tokyo-01",
+    "city": "tokyo",
+    "ord": 1,
+    "name": "썬샤인 시티 프린스 호텔",
+    "nameEn": "Sunshine City Prince Hotel",
+    "star": 4,
+    "area": "도쿄 · 이케부쿠로",
+    "rating": 8.7,
+    "reviews": 5485,
+    "price": null,
+    "url": "https://naver.me/FmGonfEp",
+    "img": "img/tokyo-01.jpg",
+    "keys": "ikebukuro sunshine city prince 3-1-5 Higashi-Ikebukuro, Toshima-ku"
+  },
+  {
+    "id": "tokyo-02",
+    "city": "tokyo",
+    "ord": 2,
+    "name": "신주쿠 워싱턴 호텔",
+    "nameEn": "Shinjuku Washington Hotel Main",
+    "star": 4,
+    "area": "도쿄 · 신주쿠",
+    "rating": 7.9,
+    "reviews": 14433,
+    "price": null,
+    "url": "https://naver.me/GjyNK6eh",
+    "img": "img/tokyo-02.jpg",
+    "keys": "shinjuku washington Shinjuku-ku, Nishishinjuku 3-2-9"
+  },
+  {
+    "id": "tokyo-03",
+    "city": "tokyo",
+    "ord": 3,
+    "name": "토부 호텔 레반트 도쿄",
+    "nameEn": "Tobu Hotel Levant Tokyo",
+    "star": 4,
+    "area": "도쿄 · 긴시초",
+    "rating": 9.0,
+    "reviews": 5382,
+    "price": null,
+    "url": "https://naver.me/5Olq0QWH",
+    "img": "img/tokyo-03.jpg",
+    "keys": "kinshi tob u levant 1-2-2 Kinshi, Sumida-ku"
+  },
+  {
+    "id": "tokyo-04",
+    "city": "tokyo",
+    "ord": 4,
+    "name": "다이-이치 호텔 도쿄",
+    "nameEn": "Dai-ichi Hotel Tokyo, WorldHotels Elite",
+    "star": 4,
+    "area": "도쿄 · 신바시",
+    "rating": 9.1,
+    "reviews": 3151,
+    "price": null,
+    "url": "https://naver.me/54KsmL4c",
+    "img": "img/tokyo-04.jpg",
+    "keys": "shimbashi dai-ichi 1-2-6 Shimbashi, Minato"
+  },
+  {
+    "id": "tokyo-05",
+    "city": "tokyo",
+    "ord": 5,
+    "name": "호텔 몬토레 긴자",
+    "nameEn": "Hotel Monterey Ginza",
+    "star": 4,
+    "area": "도쿄 · 긴자",
+    "rating": 8.5,
+    "reviews": 3913,
+    "price": null,
+    "url": "https://naver.me/5PWX1VpV",
+    "img": "img/tokyo-05.jpg",
+    "keys": "ginza monterey 2-10-2 Ginza, Chuo-Ku"
+  },
+  {
+    "id": "tokyo-06",
+    "city": "tokyo",
+    "ord": 6,
+    "name": "호텔 그레이서리 긴자",
+    "nameEn": "Hotel Gracery Ginza",
+    "star": 4,
+    "area": "도쿄 · 긴자",
+    "rating": 8.4,
+    "reviews": 2630,
+    "price": null,
+    "url": "https://naver.me/F93xBNSr",
+    "img": "img/tokyo-06.jpg",
+    "keys": "ginza gracery 7-10-1 Ginza, Chuo-ku"
+  },
+  {
+    "id": "tokyo-07",
+    "city": "tokyo",
+    "ord": 7,
+    "name": "도미인 프리미엄 긴자 핫 스프링",
+    "nameEn": "Dormy Inn Premium Ginza Hot Springs",
+    "star": 3,
+    "area": "도쿄 · 긴자",
+    "rating": 8.9,
+    "reviews": 791,
+    "price": null,
+    "url": "https://naver.me/GuC2Abjr",
+    "img": "img/tokyo-07.jpg",
+    "keys": "ginza dormy inn 6-16-8 Ginza"
+  },
+  {
+    "id": "tokyo-08",
+    "city": "tokyo",
+    "ord": 8,
+    "name": "수퍼호텔 프리미어 긴자",
+    "nameEn": "Super Hotel Premier Ginza",
+    "star": 3,
+    "area": "도쿄 · 긴자",
+    "rating": 8.3,
+    "reviews": 394,
+    "price": null,
+    "url": "https://naver.me/x52sOGrk",
+    "img": "img/tokyo-08.jpg",
+    "keys": "ginza super hotel 3-11-15 Ginza, Chuo-ku"
+  },
+  {
+    "id": "tokyo-09",
+    "city": "tokyo",
+    "ord": 9,
+    "name": "더 프린스 파크 타워 도쿄",
+    "nameEn": "The Prince Park Tower Tokyo - Preferred Hotels & Resorts, Lvx Collection",
+    "star": 5,
+    "area": "도쿄 · 시바공원",
+    "rating": 8.7,
+    "reviews": 2723,
+    "price": null,
+    "url": "https://naver.me/GB3G4FrT",
+    "img": "img/tokyo-09.jpg",
+    "keys": "shibakoen prince park tower 4-8-1 Shibakoen Minato-ku"
+  },
+  {
+    "id": "tokyo-10",
+    "city": "tokyo",
+    "ord": 10,
+    "name": "렘 롯폰기",
+    "nameEn": "Remm Roppongi",
+    "star": 3,
+    "area": "도쿄 · 롯폰기",
+    "rating": 8.8,
+    "reviews": 6162,
+    "price": null,
+    "url": "https://naver.me/xM5V1jGS",
+    "img": "img/tokyo-10.jpg",
+    "keys": "roppongi remm 7-14-4 Roppongi, Minato-ku"
+  },
+  {
+    "id": "fukuoka-01",
+    "city": "fukuoka",
+    "ord": 1,
+    "name": "캐널 시티 후쿠오카 워싱턴 호텔",
+    "nameEn": "Canal City Fukuoka Washington Hotel",
+    "star": 3,
+    "area": "후쿠오카 · 하카타(캐널시티)",
+    "rating": 8.3,
+    "reviews": 4205,
+    "price": 122734,
+    "url": "https://naver.me/xVRrFBQE",
+    "img": "img/fukuoka-01.jpg",
+    "keys": "canal city hakata washington 1-2-20 Sumiyoshi"
+  },
+  {
+    "id": "fukuoka-02",
+    "city": "fukuoka",
+    "ord": 2,
+    "name": "더 베이직스 후쿠오카",
+    "nameEn": "The Basics Fukuoka",
+    "star": 4,
+    "area": "후쿠오카 · 하카타역",
+    "rating": 8.6,
+    "reviews": 3839,
+    "price": 129404,
+    "url": "https://naver.me/FNtCk7Gw",
+    "img": "img/fukuoka-02.jpg",
+    "keys": "the basics hakata 2-14-1, Hakataeki Higashi, Hakata-ku"
+  },
+  {
+    "id": "fukuoka-03",
+    "city": "fukuoka",
+    "ord": 3,
+    "name": "니시테츠 그랜드 호텔",
+    "nameEn": "Nishitetsu Grand Hotel",
+    "star": 4,
+    "area": "후쿠오카 · 다이묘",
+    "rating": 8.7,
+    "reviews": 3862,
+    "price": 134740,
+    "url": "https://naver.me/xB7ZNww3",
+    "img": "img/fukuoka-03.jpg",
+    "keys": "nishitetsu daimyo tenjin 2-6-60 Daimyo, Chuo-ku"
+  },
+  {
+    "id": "fukuoka-04",
+    "city": "fukuoka",
+    "ord": 4,
+    "name": "더 로얄 파크 캔버스 후쿠오카 나카스",
+    "nameEn": "The Royal Park Canvas Fukuoka Nakasu",
+    "star": 4,
+    "area": "후쿠오카 · 나카스",
+    "rating": 8.6,
+    "reviews": 839,
+    "price": 216118,
+    "url": "https://naver.me/5RAbqhAA",
+    "img": "img/fukuoka-04.jpg",
+    "keys": "nakasu royal park canvas 5-6-20 Nakasu"
+  },
+  {
+    "id": "fukuoka-05",
+    "city": "fukuoka",
+    "ord": 5,
+    "name": "더 블러썸 하카타 프리미어",
+    "nameEn": "The Blossom Hakata Premier",
+    "star": 4,
+    "area": "후쿠오카 · 하카타역",
+    "rating": 9.0,
+    "reviews": 2935,
+    "price": 216118,
+    "url": "https://naver.me/GprEyCyn",
+    "img": "img/fukuoka-05.jpg",
+    "keys": "hakata blossom premier 2-8-12 Hakataekimae"
+  },
+  {
+    "id": "fukuoka-06",
+    "city": "fukuoka",
+    "ord": 6,
+    "name": "크로스 라이프 하카타 텐진",
+    "nameEn": "Cross Life Hakata Tenjin",
+    "star": 3,
+    "area": "후쿠오카 · 하루요시",
+    "rating": 8.9,
+    "reviews": 4739,
+    "price": 132072,
+    "url": "https://naver.me/Fz8UpST5",
+    "img": "img/fukuoka-06.jpg",
+    "keys": "haruyoshi cross life tenjin 3-Chome-26-3 Haruyoshi Chuo Ward"
+  },
+  {
+    "id": "fukuoka-07",
+    "city": "fukuoka",
+    "ord": 7,
+    "name": "오리엔탈 호텔 후쿠오카 하카타 스테이션",
+    "nameEn": "Oriental Hotel Fukuoka Hakata Station",
+    "star": 4,
+    "area": "후쿠오카 · 하카타역",
+    "rating": 8.6,
+    "reviews": 4643,
+    "price": 172094,
+    "url": "https://naver.me/539J8lVd",
+    "img": "img/fukuoka-07.jpg",
+    "keys": "hakata station oriental 4-23 Hakataekichuogai"
+  },
+  {
+    "id": "fukuoka-08",
+    "city": "fukuoka",
+    "ord": 8,
+    "name": "존크 호텔 하카타",
+    "nameEn": "Zonk Hotel Hakata",
+    "star": 3,
+    "area": "후쿠오카 · 하카타역",
+    "rating": 8.4,
+    "reviews": 3735,
+    "price": 78710,
+    "url": "https://naver.me/FlBiSZei",
+    "img": "img/fukuoka-08.jpg",
+    "keys": "zonk hakata 1-15-1 Hakataekiminami"
+  },
+  {
+    "id": "fukuoka-09",
+    "city": "fukuoka",
+    "ord": 9,
+    "name": "솔라리아 니시테츠 호텔 후쿠오카",
+    "nameEn": "Solaria Nishitetsu Hotel Fukuoka",
+    "star": 4,
+    "area": "후쿠오카 · 텐진",
+    "rating": 9.1,
+    "reviews": 2954,
+    "price": 220120,
+    "url": "https://naver.me/52aK0RxH",
+    "img": "img/fukuoka-09.jpg",
+    "keys": "tenjin solaria nishitetsu 2-2-43 Tenjin, Chuo-ku"
+  },
+  {
+    "id": "fukuoka-10",
+    "city": "fukuoka",
+    "ord": 10,
+    "name": "컴포트 호텔 하카타",
+    "nameEn": "Comfort Hotel Hakata",
+    "star": 3,
+    "area": "후쿠오카 · 하카타역",
+    "rating": 7.7,
+    "reviews": 2885,
+    "price": 96053,
+    "url": "https://naver.me/xQJfFeUw",
+    "img": "img/fukuoka-10.jpg",
+    "keys": "hakata eki mae comfort 2-1-1 Hakata-Ekimae, Hakata-ku"
+  },
+  {
+    "id": "seoul-01",
+    "city": "seoul",
+    "ord": 1,
+    "name": "신라스테이 광화문",
+    "nameEn": "",
+    "star": 4,
+    "area": "서울 · 종로구",
+    "rating": 8.5,
+    "reviews": null,
+    "price": 146747,
+    "url": "https://naver.me/GGGvn7I3",
+    "img": "img/seoul-01.jpg",
+    "keys": "gwanghwamun shilla stay"
+  },
+  {
+    "id": "seoul-02",
+    "city": "seoul",
+    "ord": 2,
+    "name": "서울올림픽파크텔",
+    "nameEn": "",
+    "star": 4,
+    "area": "서울 · 송파구",
+    "rating": 8.8,
+    "reviews": null,
+    "price": 129404,
+    "url": "https://naver.me/GP27yd7n",
+    "img": "img/seoul-02.jpg",
+    "keys": "olympic parktel songpa"
+  },
+  {
+    "id": "seoul-03",
+    "city": "seoul",
+    "ord": 3,
+    "name": "호텔파크하비오",
+    "nameEn": "",
+    "star": 3,
+    "area": "서울 · 송파구",
+    "rating": 8.3,
+    "reviews": null,
+    "price": 97387,
+    "url": "https://naver.me/5Vx54mGe",
+    "img": "img/seoul-03.jpg",
+    "keys": "park habio songpa"
+  },
+  {
+    "id": "seoul-04",
+    "city": "seoul",
+    "ord": 4,
+    "name": "글래드 여의도",
+    "nameEn": "",
+    "star": 4,
+    "area": "서울 · 영등포구",
+    "rating": 8.9,
+    "reviews": null,
+    "price": 129404,
+    "url": "https://naver.me/GXFZxACz",
+    "img": "img/seoul-04.jpg",
+    "keys": "yeouido glad"
+  },
+  {
+    "id": "seoul-05",
+    "city": "seoul",
+    "ord": 5,
+    "name": "페어필드 바이 메리어트 서울 호텔",
+    "nameEn": "",
+    "star": 4,
+    "area": "서울 · 영등포구",
+    "rating": 8.0,
+    "reviews": null,
+    "price": 104057,
+    "url": "https://naver.me/5kPRE74g",
+    "img": "img/seoul-05.jpg",
+    "keys": "yeouido fairfield marriott"
+  },
+  {
+    "id": "seoul-06",
+    "city": "seoul",
+    "ord": 6,
+    "name": "서머셋팰리스서울",
+    "nameEn": "",
+    "star": 4,
+    "area": "서울 · 종로구",
+    "rating": 8.9,
+    "reviews": null,
+    "price": 138743,
+    "url": "https://naver.me/xUZduwI9",
+    "img": "img/seoul-06.jpg",
+    "keys": "somerset palace jongno"
+  },
+  {
+    "id": "seoul-07",
+    "city": "seoul",
+    "ord": 7,
+    "name": "안토",
+    "nameEn": "",
+    "star": 5,
+    "area": "서울 · 강북구",
+    "rating": 8.7,
+    "reviews": null,
+    "price": 262810,
+    "url": "https://naver.me/GWWXfe8C",
+    "img": "img/seoul-07.jpg",
+    "keys": "anto gangbuk uido"
+  },
+  {
+    "id": "seoul-08",
+    "city": "seoul",
+    "ord": 8,
+    "name": "더퍼스트스테이 호텔",
+    "nameEn": "",
+    "star": 4,
+    "area": "서울 · 강서구",
+    "rating": 8.6,
+    "reviews": null,
+    "price": 85380,
+    "url": "https://naver.me/GahWel13",
+    "img": "img/seoul-08.jpg",
+    "keys": "first stay magok gangseo"
+  },
+  {
+    "id": "seoul-09",
+    "city": "seoul",
+    "ord": 9,
+    "name": "롯데호텔 월드",
+    "nameEn": "",
+    "star": 5,
+    "area": "서울 · 송파구",
+    "rating": 9.2,
+    "reviews": null,
+    "price": 304166,
+    "url": "https://naver.me/5RAbq4BB",
+    "img": "img/seoul-09.jpg",
+    "keys": "lotte hotel world jamsil"
+  },
+  {
+    "id": "seoul-10",
+    "city": "seoul",
+    "ord": 10,
+    "name": "나인트리 바이 파르나스 서울 인사동",
+    "nameEn": "",
+    "star": 3,
+    "area": "서울 · 종로구",
+    "rating": 9.0,
+    "reviews": null,
+    "price": 148081,
+    "url": "https://naver.me/5vJyu3mA",
+    "img": "img/seoul-10.jpg",
+    "keys": "nine tree parnas insadong"
+  }
+];
+
+  var state = { tab:'osaka', sort:'price_asc', q:'', favOnly:false };
+  var tabsEl = document.getElementById('tabs');
+  var listEl = document.getElementById('list');
+  var sortsEl = document.getElementById('sorts');
+  var qEl = document.getElementById('q');
+  var favFilterEl = document.getElementById('favFilter');
+  var favCountEl = document.getElementById('favCount');
+  var resultLine = document.getElementById('resultLine');
+  var storeOK = true;
+  try { localStorage.setItem('__hotel_probe','1'); localStorage.removeItem('__hotel_probe'); } catch(e){ storeOK = false; }
+
+  function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
+  function esc(s){ return String(s).replace(/[&<>\"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'})[c]; }); }
+  function tabDef(key){
+    for(var i=0;i<TABS.length;i++){ if(TABS[i].key === key) return TABS[i]; }
+    return TABS[0];
+  }
+  function tabItems(key){
+    return HOTELS.filter(function(h){ return h.city === key; });
+  }
+  function getFav(id){
+    if(!storeOK) return false;
+    try { return localStorage.getItem('hotel_fav_' + id) === '1'; } catch(e){ return false; }
+  }
+  function setFav(id, on){
+    if(!storeOK) return;
+    try { if(on) localStorage.setItem('hotel_fav_' + id, '1'); else localStorage.removeItem('hotel_fav_' + id); } catch(e){}
+  }
+  function favTotal(){
+    var n = 0;
+    HOTELS.forEach(function(h){ if(getFav(h.id)) n++; });
+    return n;
+  }
+  function starText(star){ return (star ? star + '성급' : '성급 정보 없음'); }
+
+  /* tabs */
+  TABS.forEach(function(t){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tab' + (t.key === state.tab ? ' on' : '');
+    b.setAttribute('role','tab'); b.setAttribute('data-tab', t.key);
+    b.setAttribute('aria-selected', t.key === state.tab ? 'true' : 'false');
+    b.innerHTML = '<span aria-hidden="true">' + t.icon + '</span>' + esc(t.label) +
+      '<span class="cnt">(' + tabItems(t.key).length + ')</span>';
+    tabsEl.appendChild(b);
+  });
+
+  function cardHTML(h){
+    var fav = getFav(h.id);
+    var meta = esc(h.area);
+    if(h.rating){
+      meta += '<span class="dot">·</span><span class="rt">평점 ' + Number(h.rating).toFixed(1) + '</span>';
+      if(h.reviews) meta += ' (' + fmt(h.reviews) + ')';
+    }
+    var priceHTML;
+    if(h.price != null){
+      priceHTML = '<span class="plabel">1박 최저가</span>' +
+        '<span class="pval"><span class="pnum">' + fmt(h.price) + '</span><span class="pwon">원~</span></span>';
+    } else {
+      priceHTML = '<span class="plabel">1박 요금</span>' +
+        '<span class="ptbd">실시간 최저가 확인</span>' +
+        '<span class="ptbd-sub">날짜·인원별 변동</span>';
+    }
+    return '' +
+      '<article class="card" data-id="' + h.id + '">' +
+        '<div class="ph" data-city="' + h.city + '" data-fallback="' + esc(h.name) + ' · ' + starText(h.star) + '">' +
+          '<img src="' + h.img + '" alt="' + esc(h.name) + ' 사진" width="480" height="300" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\'); this.remove();">' +
+          '<span class="star-badge"><span class="st" aria-hidden="true">★</span>' + esc(starText(h.star)) + '</span>' +
+          '<button type="button" class="fav' + (fav ? ' on' : '') + '" data-fav="' + h.id + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + esc(h.name) + ' 찜하기">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<path class="line" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>' +
+              '<path class="fill" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z" fill="currentColor"/>' +
+            '</svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="body">' +
+          '<h2 class="name">' + esc(h.name) + '</h2>' +
+          '<p class="meta">' + meta + '</p>' +
+          '<div class="price-row">' +
+            '<p class="price">' + priceHTML + '</p>' +
+            '<a class="buy" href="' + h.url + '" target="_blank" rel="noopener noreferrer">최저가 보기 <span class="arr" aria-hidden="true">→</span></a>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function sortList(list){
+    var s = state.sort;
+    return list.slice().sort(function(a, b){
+      if(s === 'price_asc' || s === 'price_desc'){
+        var ap = a.price == null, bp = b.price == null;
+        if(ap !== bp) return ap ? 1 : -1; /* no-price last */
+        if(!ap && a.price !== b.price) return s === 'price_asc' ? a.price - b.price : b.price - a.price;
+        return (b.star - a.star) || ((b.rating || 0) - (a.rating || 0)) || (a.ord - b.ord);
+      }
+      if(s === 'star_desc') return (b.star - a.star) || ((b.rating || 0) - (a.rating || 0)) || ((a.price == null ? 9e9 : a.price) - (b.price == null ? 9e9 : b.price)) || (a.ord - b.ord);
+      return a.ord - b.ord;
+    });
+  }
+
+  function filtered(){
+    var q = state.q.trim().toLowerCase();
+    var searching = q.length > 0;
+    var list = HOTELS.filter(function(h){
+      if(!searching && h.city !== state.tab) return false;
+      if(state.favOnly && !getFav(h.id)) return false;
+      if(!q) return true;
+      var hay = (h.name + ' ' + (h.nameEn || '') + ' ' + h.area + ' ' + (h.keys || '')).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    return { list: sortList(list), searching: searching };
+  }
+
+  function updateFavUI(){
+    var n = favTotal();
+    favCountEl.textContent = n;
+    favFilterEl.classList.toggle('on', state.favOnly);
+    favFilterEl.setAttribute('aria-pressed', state.favOnly ? 'true' : 'false');
+  }
+
+  function render(){
+    var res = filtered();
+    var list = res.list;
+    var t = tabDef(state.tab);
+    if(res.searching){
+      resultLine.innerHTML = '전체 도시에서 <b>' + esc(state.q.trim()) + '</b> 검색 결과 <b>' + list.length + '</b>곳';
+    } else {
+      var cityList = tabItems(state.tab);
+      var prices = cityList.filter(function(h){ return h.price != null; }).map(function(h){ return h.price; });
+      var minPrice = prices.length ? Math.min.apply(null, prices) : null;
+      var txt = t.icon + ' ' + t.label + ' <b>' + cityList.length + '</b>곳';
+      if(minPrice != null) txt += ' · 최저 <b>' + fmt(minPrice) + '원~</b>';
+      resultLine.innerHTML = txt + (state.favOnly ? ' · 찜한 곳만 보는 중' : '');
+    }
+    if(!list.length){
+      if(state.favOnly) listEl.innerHTML = '<p class="empty">아직 찜한 호텔이 없습니다.<br>카드 오른쪽 위 <b>하트</b>를 누르면 여기에 모아 볼 수 있어요.</p>';
+      else listEl.innerHTML = '<p class="empty">검색 결과가 없습니다.<br>다른 키워드로 찾아보세요. (예: 긴자, 난바, 신주쿠)</p>';
+      updateFavUI();
+      return;
+    }
+    listEl.innerHTML = list.map(cardHTML).join('');
+    updateFavUI();
+  }
+
+  tabsEl.addEventListener('click', function(e){
+    var b = e.target.closest('.tab'); if(!b) return;
+    var key = b.getAttribute('data-tab');
+    if(key === state.tab) return;
+    state.tab = key;
+    state.q = ''; qEl.value = '';
+    Array.prototype.forEach.call(tabsEl.querySelectorAll('.tab'), function(x){
+      var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
+      if(on && x.scrollIntoView) { try { x.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'}); } catch(err){} }
+    });
+    render();
+  });
+
+  sortsEl.addEventListener('click', function(e){
+    var b = e.target.closest('.sort'); if(!b) return;
+    state.sort = b.getAttribute('data-sort');
+    Array.prototype.forEach.call(sortsEl.querySelectorAll('.sort'), function(x){
+      var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    render();
+  });
+
+  favFilterEl.addEventListener('click', function(){
+    state.favOnly = !state.favOnly;
+    render();
+  });
+
+  qEl.addEventListener('input', function(){ state.q = qEl.value; render(); });
+
+  listEl.addEventListener('click', function(e){
+    var b = e.target.closest('.fav'); if(!b) return;
+    var id = b.getAttribute('data-fav');
+    var on = !getFav(id);
+    setFav(id, on);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    updateFavUI();
+    if(state.favOnly) render();
+  });
+
+  updateFavUI();
+  render();
+})();
+</script>
+</body>
+</html>
