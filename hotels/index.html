@@ -921,7 +921,7 @@
     var q = state.q.trim().toLowerCase();
     var searching = q.length > 0;
     var list = HOTELS.filter(function(h){
-      if(!searching && h.city !== state.tab) return false;
+      if(!searching && !state.favOnly && h.city !== state.tab) return false;
       if(state.favOnly && !getFav(h.id)) return false;
       if(!q) return true;
       var hay = (h.name + ' ' + (h.nameEn || '') + ' ' + h.area + ' ' + (h.keys || '')).toLowerCase();
@@ -942,14 +942,16 @@
     var list = res.list;
     var t = tabDef(state.tab);
     if(res.searching){
-      resultLine.innerHTML = '전체 도시에서 <b>' + esc(state.q.trim()) + '</b> 검색 결과 <b>' + list.length + '</b>곳';
+      resultLine.innerHTML = '전체 도시에서 <b>' + esc(state.q.trim()) + '</b> 검색 결과 <b>' + list.length + '</b>곳' + (state.favOnly ? ' · 찜한 곳만' : '');
+    } else if(state.favOnly){
+      resultLine.innerHTML = '♥ 전체 도시 찜한 호텔 <b>' + list.length + '</b>곳';
     } else {
       var cityList = tabItems(state.tab);
       var prices = cityList.filter(function(h){ return h.price != null; }).map(function(h){ return h.price; });
       var minPrice = prices.length ? Math.min.apply(null, prices) : null;
       var txt = t.icon + ' ' + t.label + ' <b>' + cityList.length + '</b>곳';
       if(minPrice != null) txt += ' · 최저 <b>' + fmt(minPrice) + '원~</b>';
-      resultLine.innerHTML = txt + (state.favOnly ? ' · 찜한 곳만 보는 중' : '');
+      resultLine.innerHTML = txt;
     }
     if(!list.length){
       if(state.favOnly) listEl.innerHTML = '<p class="empty">아직 찜한 호텔이 없습니다.<br>카드 오른쪽 위 <b>하트</b>를 누르면 여기에 모아 볼 수 있어요.</p>';
