@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="오사카·도쿄·후쿠오카·서울 인기 호텔 40곳의 1박 최저가 비교표. 네이버 여행 커넥트 예약 링크로 바로 이동하며, 성급·평점·지역별 검색과 찜 기능을 제공합니다.">
-<title>한·일 호텔 40곳 비교표</title>
+<meta name="description" content="오사카·도쿄·후쿠오카·서울·다낭·나트랑·방콕·타이베이·홍콩·상하이 10개 도시 인기 호텔 100곳 비교표. 네이버 여행 커넥트 예약 링크로 바로 이동하며, 성급·평점·지역별 검색과 찜 기능을 제공합니다.">
+<title>인기 호텔 100곳 비교표</title>
 <style>
   :root{
     --ground:#F5F6F8; --card:#FFFFFF; --fill:#F0F2F5;
@@ -113,11 +113,23 @@
   .ph[data-city="tokyo"].noimg{background:linear-gradient(135deg,#E4E9FF,#CDD7FF);}
   .ph[data-city="fukuoka"].noimg{background:linear-gradient(135deg,#DFF4EC,#C4EADB);}
   .ph[data-city="seoul"].noimg{background:linear-gradient(135deg,#F1E4FF,#DFC9FF);}
+  .ph[data-city="danang"].noimg{background:linear-gradient(135deg,#DDF4F7,#BCE7EE);}
+  .ph[data-city="nhatrang"].noimg{background:linear-gradient(135deg,#E0F2FF,#C4E3FC);}
+  .ph[data-city="bangkok"].noimg{background:linear-gradient(135deg,#FFF0D6,#FFE0B0);}
+  .ph[data-city="taipei"].noimg{background:linear-gradient(135deg,#E7F7E4,#CCEDC6);}
+  .ph[data-city="hongkong"].noimg{background:linear-gradient(135deg,#FFE4EC,#FFC9D9);}
+  .ph[data-city="shanghai"].noimg{background:linear-gradient(135deg,#EDE8FF,#D6CCFF);}
   @media (prefers-color-scheme: dark){
     .ph[data-city="osaka"].noimg{background:linear-gradient(135deg,#4A2C1C,#2B1810);}
     .ph[data-city="tokyo"].noimg{background:linear-gradient(135deg,#1E2A55,#121A36);}
     .ph[data-city="fukuoka"].noimg{background:linear-gradient(135deg,#173F32,#0E2620);}
     .ph[data-city="seoul"].noimg{background:linear-gradient(135deg,#3A2357,#231436);}
+    .ph[data-city="danang"].noimg{background:linear-gradient(135deg,#123C44,#0A2428);}
+    .ph[data-city="nhatrang"].noimg{background:linear-gradient(135deg,#14314E,#0B1E31);}
+    .ph[data-city="bangkok"].noimg{background:linear-gradient(135deg,#4C3410,#2C1E08);}
+    .ph[data-city="taipei"].noimg{background:linear-gradient(135deg,#1E4021,#112713);}
+    .ph[data-city="hongkong"].noimg{background:linear-gradient(135deg,#4A1F2C,#2B1119);}
+    .ph[data-city="shanghai"].noimg{background:linear-gradient(135deg,#2E2456,#1B1435);}
   }
   .star-badge{
     position:absolute; left:10px; top:10px; display:inline-flex; align-items:center; gap:3px;
@@ -176,17 +188,17 @@
 <div class="wrap">
   <header>
     <div class="title-row">
-      <h1>한·일 인기 호텔 40곳 가격 비교표</h1>
+      <h1>🏨 아시아 인기 호텔 100곳 비교표</h1>
       <span class="date-badge">2026.12.28 기준 · 네이버 여행 커넥트</span>
     </div>
-    <p class="scope"><b>오사카 · 도쿄 · 후쿠오카 · 서울</b> 인기 호텔 40곳의 1박 최저가를 한 화면에서 비교하고 네이버 여행 커넥트로 바로 예약하세요.</p>
-    <p class="top-note">가격은 네이버 여행 커넥트 기준 시작가(2026.12.28)이며, 날짜·인원·예약처에 따라 실시간 변동됩니다.</p>
+    <p class="scope"><b>한국 · 일본 · 베트남 · 태국 · 대만 · 홍콩 · 중국</b> 10개 도시 인기 호텔 100곳을 한 화면에서 비교하고 <b>네이버 여행 커넥트</b>로 바로 예약하세요.</p>
+    <p class="top-note">가격은 네이버 여행 커넥트 기준 시작가(2026.12.28)이며, 날짜·인원·예약처에 따라 실시간 변동됩니다. 표시 가격이 없는 호텔은 <b>실시간 최저가 확인</b>으로 안내합니다.</p>
   </header>
 
   <div class="controls">
     <div class="search-row">
       <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="호텔명·지역 검색 (긴자, 난바, 신주쿠…)" aria-label="호텔명·지역 검색">
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="호텔명·지역 검색 (긴자, 난바, 미케비치…)" aria-label="호텔명·지역 검색">
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="도시 탭"></div>
     <div class="toolrow">
@@ -203,16 +215,23 @@
   <section class="list" id="list" aria-live="polite"></section>
 
   <p class="ftc"><b>이 페이지는 네이버 브랜드 커넥트(여행 커넥트) 활동의 일환으로, 예약 발생 시 일정액의 수수료를 제공받습니다.</b> 표시 가격은 2026.12.28 캡처 기준 1박 시작가이며 실제 결제 금액은 아닙니다. 날짜·인원·객실·예약처에 따라 요금이 달라지므로 예약 전 네이버 페이지에서 최종 금액을 확인해 주세요.</p>
-  <p class="footnote">서울·후쿠오카·오사카 30곳은 캡처 시작가 표시 · 도쿄 10곳은 캡처 가격이 없어 '실시간 최저가 확인'으로 표기<br>호텔 정보(성급·평점·지역)는 네이버 호텔 페이지 기준입니다.</p>
+  <p class="footnote">서울·후쿠오카·오사카 30곳은 캡처 시작가 표시 · 도쿄 10곳과 신규 6개 도시 60곳은 캡처 가격이 없어 '실시간 최저가 확인'으로 표기<br>호텔 정보(성급·평점·지역)는 네이버 호텔 페이지 기준입니다.</p>
 </div>
 
 <script>
 (function(){
   var TABS = [
-    { key:'osaka',   icon:'🇯🇵', label:'오사카',   en:'Osaka' },
-    { key:'tokyo',   icon:'🇯🇵', label:'도쿄',     en:'Tokyo' },
-    { key:'fukuoka', icon:'🇯🇵', label:'후쿠오카', en:'Fukuoka' },
-    { key:'seoul',   icon:'🇰🇷', label:'서울',     en:'Seoul' }
+    { key:'all',      icon:'🌏', label:'전체',     en:'All' },
+    { key:'osaka',    icon:'🇯🇵', label:'오사카',   en:'Osaka' },
+    { key:'tokyo',    icon:'🇯🇵', label:'도쿄',     en:'Tokyo' },
+    { key:'fukuoka',  icon:'🇯🇵', label:'후쿠오카', en:'Fukuoka' },
+    { key:'seoul',    icon:'🇰🇷', label:'서울',     en:'Seoul' },
+    { key:'danang',   icon:'🇻🇳', label:'다낭',     en:'Da Nang' },
+    { key:'nhatrang', icon:'🇻🇳', label:'나트랑',   en:'Nha Trang' },
+    { key:'bangkok',  icon:'🇹🇭', label:'방콕',     en:'Bangkok' },
+    { key:'taipei',   icon:'🇹🇼', label:'타이베이', en:'Taipei' },
+    { key:'hongkong', icon:'🇭🇰', label:'홍콩',     en:'Hong Kong' },
+    { key:'shanghai', icon:'🇨🇳', label:'상하이',   en:'Shanghai' }
   ];
 
   var HOTELS = [
@@ -815,6 +834,906 @@
     "url": "https://naver.me/5vJyu3mA",
     "img": "img/seoul-10.jpg",
     "keys": "nine tree parnas insadong"
+  },
+  {
+    "id": "danang-01",
+    "city": "danang",
+    "ord": 1,
+    "name": "신라 모노그램 다낭",
+    "nameEn": "Shilla Monogram Danang",
+    "star": 5,
+    "area": "다낭 · 디엔반",
+    "rating": 9.2,
+    "reviews": 1406,
+    "price": null,
+    "url": "https://naver.me/Gowdy9GZ",
+    "img": "img/danang-01.jpg",
+    "keys": "shilla monogram danang lac long quan street, dien ngoc 디엔반 꽝남 성"
+  },
+  {
+    "id": "danang-02",
+    "city": "danang",
+    "ord": 2,
+    "name": "멜리아 빈펄 다낭 리버프런트",
+    "nameEn": "Melia Vinpearl Danang Riverfront",
+    "star": 5,
+    "area": "다낭 · 하이쩌우",
+    "rating": 9.0,
+    "reviews": 3576,
+    "price": null,
+    "url": "https://naver.me/xsZeuBBx",
+    "img": "img/danang-02.jpg",
+    "keys": "melia vinpearl danang riverfront 341 tran hung dao street 하이쩌우 다낭"
+  },
+  {
+    "id": "danang-03",
+    "city": "danang",
+    "ord": 3,
+    "name": "다낭 - 미카즈키 재패니즈 리조트 & 스파",
+    "nameEn": "Da Nang - Mikazuki Japanese Resorts & Spa",
+    "star": 5,
+    "area": "다낭 · 리엔찌에우군",
+    "rating": 9.0,
+    "reviews": 3700,
+    "price": null,
+    "url": "https://naver.me/5UVR6g0r",
+    "img": "img/danang-03.jpg",
+    "keys": "da nang - mikazuki japanese resorts & spa xuan thieu, nguyen tat thanh 리엔찌에우군 다낭"
+  },
+  {
+    "id": "danang-04",
+    "city": "danang",
+    "ord": 4,
+    "name": "푸라마 리조트 다낭",
+    "nameEn": "Furama Resort Danang",
+    "star": 5,
+    "area": "다낭 · 응우하인선군",
+    "rating": 9.0,
+    "reviews": 2743,
+    "price": null,
+    "url": "https://naver.me/5wrRu8Uj",
+    "img": "img/danang-04.jpg",
+    "keys": "furama resort danang 105 vo nguyen giap street, khue my ward, ngu hanh son district 응우하인선군 다낭"
+  },
+  {
+    "id": "danang-05",
+    "city": "danang",
+    "ord": 5,
+    "name": "윙크 다낭 센터, 언스크립티드 바이 하얏트",
+    "nameEn": "WINK HOTEL DANANG CENTRE, Unscripted by Hyatt",
+    "star": 4,
+    "area": "다낭 · 타인케군",
+    "rating": 9.3,
+    "reviews": 3515,
+    "price": null,
+    "url": "https://naver.me/5eDSrtEe",
+    "img": "img/danang-05.jpg",
+    "keys": "wink hotel danang centre, unscripted by hyatt 178 tran phu street, phuoc ninh ward 타인케군 다낭"
+  },
+  {
+    "id": "danang-06",
+    "city": "danang",
+    "ord": 6,
+    "name": "하얏트 리젠시 다낭 리조트 앤드 스파",
+    "nameEn": "Hyatt Regency Danang Resort and Spa",
+    "star": 5,
+    "area": "다낭 · 응우하인선군",
+    "rating": 8.8,
+    "reviews": 2034,
+    "price": null,
+    "url": "https://naver.me/54Ksj2ll",
+    "img": "img/danang-06.jpg",
+    "keys": "hyatt regency danang resort and spa 05 truong sa street, hoa hai ward 응우하인선군 다낭"
+  },
+  {
+    "id": "danang-07",
+    "city": "danang",
+    "ord": 7,
+    "name": "노보텔 다낭 프리미어 한 리버",
+    "nameEn": "Novotel Danang Premier Han River",
+    "star": 5,
+    "area": "다낭 · 하이쩌우",
+    "rating": 9.1,
+    "reviews": 2317,
+    "price": null,
+    "url": "https://naver.me/539JMxwR",
+    "img": "img/danang-07.jpg",
+    "keys": "novotel danang premier han river 36 bach dang 하이쩌우 다낭"
+  },
+  {
+    "id": "danang-08",
+    "city": "danang",
+    "ord": 8,
+    "name": "힐튼 다낭",
+    "nameEn": "Hilton Da Nang",
+    "star": 5,
+    "area": "다낭 · 하이쩌우",
+    "rating": 9.0,
+    "reviews": 1846,
+    "price": null,
+    "url": "https://naver.me/FQuHjf96",
+    "img": "img/danang-08.jpg",
+    "keys": "hilton da nang 50 bach dang st, hai chau district 하이쩌우 다낭"
+  },
+  {
+    "id": "danang-09",
+    "city": "danang",
+    "ord": 9,
+    "name": "센터 호텔",
+    "nameEn": "Centre Hotel",
+    "star": 3,
+    "area": "다낭 · 타인케군",
+    "rating": 8.2,
+    "reviews": 6871,
+    "price": null,
+    "url": "https://naver.me/5B0VTPrI",
+    "img": "img/danang-09.jpg",
+    "keys": "centre hotel 18-20 pham phu thu 타인케군 다낭"
+  },
+  {
+    "id": "danang-10",
+    "city": "danang",
+    "ord": 10,
+    "name": "센터 포인트 다낭 호텔 앤 레지던스",
+    "nameEn": "Centre Point Danang Hotel & Residence",
+    "star": 5,
+    "area": "다낭 · 타인케군",
+    "rating": 10.0,
+    "reviews": 4,
+    "price": null,
+    "url": "https://naver.me/5o0n6SOz",
+    "img": "img/danang-10.jpg",
+    "keys": "centre point danang hotel & residence 02 nguyen thi minh khai, thach thang 타인케군 다낭"
+  },
+  {
+    "id": "nhatrang-01",
+    "city": "nhatrang",
+    "ord": 1,
+    "name": "아미아나 리조트 나트랑",
+    "nameEn": "Amiana Resort Nha Trang",
+    "star": 5,
+    "area": "나트랑 · 냐짱",
+    "rating": 9.3,
+    "reviews": 3124,
+    "price": null,
+    "url": "https://naver.me/F6QrtAiI",
+    "img": "img/nhatrang-01.jpg",
+    "keys": "amiana resort nha trang nha trang bay, pham van dong street 냐짱 카인호아 성"
+  },
+  {
+    "id": "nhatrang-02",
+    "city": "nhatrang",
+    "ord": 2,
+    "name": "하바나 나트랑 호텔",
+    "nameEn": "Havana Nha Trang Hotel",
+    "star": 5,
+    "area": "나트랑 · 냐짱",
+    "rating": 9.2,
+    "reviews": 6532,
+    "price": null,
+    "url": "https://naver.me/5NeGV0aT",
+    "img": "img/nhatrang-02.jpg",
+    "keys": "havana nha trang hotel 38 tran phu 냐짱 카인호아 성"
+  },
+  {
+    "id": "nhatrang-03",
+    "city": "nhatrang",
+    "ord": 3,
+    "name": "레갈리아 골드 호텔",
+    "nameEn": "Regalia Gold Hotel",
+    "star": 5,
+    "area": "나트랑 · 냐짱",
+    "rating": 9.1,
+    "reviews": 8726,
+    "price": null,
+    "url": "https://naver.me/G2Y4gdAc",
+    "img": "img/nhatrang-03.jpg",
+    "keys": "regalia gold hotel 39-41 nguyễn thị minh khai 냐짱 카인호아 성"
+  },
+  {
+    "id": "nhatrang-04",
+    "city": "nhatrang",
+    "ord": 4,
+    "name": "멜리아 빈펄 깜라인 비치 리조트",
+    "nameEn": "Meliá Vinpearl Cam Ranh Beach Resort",
+    "star": 5,
+    "area": "나트랑 · 깜람",
+    "rating": 9.2,
+    "reviews": 1047,
+    "price": null,
+    "url": "https://naver.me/GVVUoZlO",
+    "img": "img/nhatrang-04.jpg",
+    "keys": "meliá vinpearl cam ranh beach resort d6b2 & d7a1 - cam ranh peninsula 깜람 카인호아 성"
+  },
+  {
+    "id": "nhatrang-05",
+    "city": "nhatrang",
+    "ord": 5,
+    "name": "씨에스타 냐짱 호텔",
+    "nameEn": "Seaesta Nha Trang Hotel",
+    "star": 4,
+    "area": "나트랑 · 냐짱",
+    "rating": 9.5,
+    "reviews": 2990,
+    "price": null,
+    "url": "https://naver.me/FetmBQsl",
+    "img": "img/nhatrang-05.jpg",
+    "keys": "seaesta nha trang hotel hong bang, 116a 냐짱 카인호아 성"
+  },
+  {
+    "id": "nhatrang-06",
+    "city": "nhatrang",
+    "ord": 6,
+    "name": "르모어 호텔 나트랑",
+    "nameEn": "Lemore Hotel Nha Trang",
+    "star": 4,
+    "area": "나트랑 · 냐짱",
+    "rating": 9.1,
+    "reviews": 3024,
+    "price": null,
+    "url": "https://naver.me/GdTDexfX",
+    "img": "img/nhatrang-06.jpg",
+    "keys": "lemore hotel nha trang 33a to hien thanh street 냐짱 카인호아 성"
+  },
+  {
+    "id": "nhatrang-07",
+    "city": "nhatrang",
+    "ord": 7,
+    "name": "더 아남 깜란",
+    "nameEn": "The Anam Cam Ranh",
+    "star": 5,
+    "area": "나트랑 · 깜람",
+    "rating": 9.4,
+    "reviews": 3137,
+    "price": null,
+    "url": "https://naver.me/xaTtUh7J",
+    "img": "img/nhatrang-07.jpg",
+    "keys": "the anam cam ranh lot d3, northern peninsular cam ranh 깜람 카인호아 성"
+  },
+  {
+    "id": "nhatrang-08",
+    "city": "nhatrang",
+    "ord": 8,
+    "name": "빈펄 비치프런트 나트랑",
+    "nameEn": "Vinpearl Beachfront Nha Trang",
+    "star": 5,
+    "area": "나트랑 · 냐짱",
+    "rating": 8.9,
+    "reviews": 3110,
+    "price": null,
+    "url": "https://naver.me/5t7nSVi3",
+    "img": "img/nhatrang-08.jpg",
+    "keys": "vinpearl beachfront nha trang 78-80 tran phu street 냐짱 카인호아 성"
+  },
+  {
+    "id": "nhatrang-09",
+    "city": "nhatrang",
+    "ord": 9,
+    "name": "하얏트 리젠시 나트랑",
+    "nameEn": "Hyatt Regency Nha Trang",
+    "star": 5,
+    "area": "나트랑 · 냐짱",
+    "rating": 8.9,
+    "reviews": 52,
+    "price": null,
+    "url": "https://naver.me/x3cKdoam",
+    "img": "img/nhatrang-09.jpg",
+    "keys": "hyatt regency nha trang 44 tran phu street 냐짱 카인호아 성"
+  },
+  {
+    "id": "nhatrang-10",
+    "city": "nhatrang",
+    "ord": 10,
+    "name": "레스참 호텔",
+    "nameEn": "Le's Cham Hotel",
+    "star": 4,
+    "area": "나트랑 · 냐짱",
+    "rating": 9.4,
+    "reviews": 3605,
+    "price": null,
+    "url": "https://naver.me/FmGo1rqs",
+    "img": "img/nhatrang-10.jpg",
+    "keys": "le's cham hotel 87 bach dang street 냐짱 카인호아 성"
+  },
+  {
+    "id": "bangkok-01",
+    "city": "bangkok",
+    "ord": 1,
+    "name": "그랜드 센터 포인트 터미널 21",
+    "nameEn": "Grande Centre Point Hotel Terminal 21",
+    "star": 5,
+    "area": "방콕 · 클롱뜨이",
+    "rating": 9.3,
+    "reviews": 8940,
+    "price": null,
+    "url": "https://naver.me/FhuWCoCS",
+    "img": "img/bangkok-01.jpg",
+    "keys": "grande centre point hotel terminal 21 2, sukhumvit soi 19 (wattana) 클롱뜨이 방콕"
+  },
+  {
+    "id": "bangkok-02",
+    "city": "bangkok",
+    "ord": 2,
+    "name": "그란데 센터 포인트 룸피니",
+    "nameEn": "Grande Centre Point Lumphini Bangkok",
+    "star": 5,
+    "area": "방콕 · 빠툼완",
+    "rating": 9.5,
+    "reviews": 965,
+    "price": null,
+    "url": "https://naver.me/FpwETIHH",
+    "img": "img/bangkok-02.jpg",
+    "keys": "grande centre point lumphini bangkok 1188 thanon rama iv 빠툼완 방콕"
+  },
+  {
+    "id": "bangkok-03",
+    "city": "bangkok",
+    "ord": 3,
+    "name": "차트리움 레지던스 사톤 방콕",
+    "nameEn": "Chatrium Sathon Bangkok",
+    "star": 4,
+    "area": "방콕 · 얀나와",
+    "rating": 9.0,
+    "reviews": 3701,
+    "price": null,
+    "url": "https://naver.me/5MvRxfrO",
+    "img": "img/bangkok-03.jpg",
+    "keys": "chatrium sathon bangkok 291 naradhiwas rajanagarindra rd,soi 24 얀나와 방콕"
+  },
+  {
+    "id": "bangkok-04",
+    "city": "bangkok",
+    "ord": 4,
+    "name": "아난타라 리버사이드 방콕 리조트",
+    "nameEn": "Anantara Riverside Bangkok Resort",
+    "star": 5,
+    "area": "방콕 · 톤부리",
+    "rating": 9.1,
+    "reviews": 2694,
+    "price": null,
+    "url": "https://naver.me/xnORTiup",
+    "img": "img/bangkok-04.jpg",
+    "keys": "anantara riverside bangkok resort 257/1-3 charoennakorn road 톤부리 방콕"
+  },
+  {
+    "id": "bangkok-05",
+    "city": "bangkok",
+    "ord": 5,
+    "name": "차트리움 호텔 리버 사이드 방콕",
+    "nameEn": "Chatrium Bangkok Riverside",
+    "star": 5,
+    "area": "방콕 · 방코램",
+    "rating": 9.3,
+    "reviews": 5906,
+    "price": null,
+    "url": "https://naver.me/5qLQvS5q",
+    "img": "img/bangkok-05.jpg",
+    "keys": "chatrium bangkok riverside 28 charoenkrung soi 70 방코램 방콕"
+  },
+  {
+    "id": "bangkok-06",
+    "city": "bangkok",
+    "ord": 6,
+    "name": "센터 포인트 플러스 호텔 실롬",
+    "nameEn": "Centre Point Plus Hotel Silom",
+    "star": 4,
+    "area": "방콕 · 방코램",
+    "rating": 8.9,
+    "reviews": 8485,
+    "price": null,
+    "url": "https://naver.me/xpjZOMUM",
+    "img": "img/bangkok-06.jpg",
+    "keys": "centre point plus hotel silom 1522/2 soi kaysorn 1 (charoenkrung 50) 방코램 방콕"
+  },
+  {
+    "id": "bangkok-07",
+    "city": "bangkok",
+    "ord": 7,
+    "name": "빌라 데바 리조트 & 호텔 방콕",
+    "nameEn": "Villa Deva Resort & Hotel Bangkok",
+    "star": 5,
+    "area": "방콕 · 빠툼완",
+    "rating": 9.1,
+    "reviews": 479,
+    "price": null,
+    "url": "https://naver.me/G4df2mTG",
+    "img": "img/bangkok-07.jpg",
+    "keys": "villa deva resort & hotel bangkok 88 soi atthakan prasit thung maha mek, sathon 빠툼완 방콕"
+  },
+  {
+    "id": "bangkok-08",
+    "city": "bangkok",
+    "ord": 8,
+    "name": "Aetas 룸피니",
+    "nameEn": "Aetas Lumpini",
+    "star": 5,
+    "area": "방콕 · 빠툼완",
+    "rating": 8.9,
+    "reviews": 2218,
+    "price": null,
+    "url": "https://naver.me/5JqjrAN7",
+    "img": "img/bangkok-08.jpg",
+    "keys": "aetas lumpini 1030/4 rama 4 road, tungmahamek 빠툼완 방콕"
+  },
+  {
+    "id": "bangkok-09",
+    "city": "bangkok",
+    "ord": 9,
+    "name": "샹그릴라 방콕",
+    "nameEn": "Shangri-La Bangkok",
+    "star": 5,
+    "area": "방콕 · 방코램",
+    "rating": 8.9,
+    "reviews": 3137,
+    "price": null,
+    "url": "https://naver.me/GNJ152qV",
+    "img": "img/bangkok-09.jpg",
+    "keys": "shangri-la bangkok 89 soi wat suan plu, new road 방코램 방콕"
+  },
+  {
+    "id": "bangkok-10",
+    "city": "bangkok",
+    "ord": 10,
+    "name": "더 수코타이 방콕",
+    "nameEn": "The Sukhothai Bangkok",
+    "star": 5,
+    "area": "방콕 · 빠툼완",
+    "rating": 9.4,
+    "reviews": 1484,
+    "price": null,
+    "url": "https://naver.me/5nhtpfsr",
+    "img": "img/bangkok-10.jpg",
+    "keys": "the sukhothai bangkok 13/3 south sathorn road 빠툼완 방콕"
+  },
+  {
+    "id": "taipei-01",
+    "city": "taipei",
+    "ord": 1,
+    "name": "타이베이 가든 호텔",
+    "nameEn": "Taipei Garden Hotel",
+    "star": 5,
+    "area": "타이베이 · 중정구",
+    "rating": 9.0,
+    "reviews": 3231,
+    "price": null,
+    "url": "https://naver.me/G5kiF5zi",
+    "img": "img/taipei-01.jpg",
+    "keys": "taipei garden hotel no. 1, sec. 2, zhonghua road 타이베이 시"
+  },
+  {
+    "id": "taipei-02",
+    "city": "taipei",
+    "ord": 2,
+    "name": "카이사르 메트로 타이베이",
+    "nameEn": "Caesar Metro Taipei",
+    "star": 5,
+    "area": "타이베이 · 완화구",
+    "rating": 8.7,
+    "reviews": 11895,
+    "price": null,
+    "url": "https://naver.me/GSQ5zdCt",
+    "img": "img/taipei-02.jpg",
+    "keys": "caesar metro taipei no.167, bangka blvd., wanhua dist. 신베이 시"
+  },
+  {
+    "id": "taipei-03",
+    "city": "taipei",
+    "ord": 3,
+    "name": "호텔 미드타운 리처드슨",
+    "nameEn": "Hotel Midtown Richardson",
+    "star": 4,
+    "area": "타이베이 · 시먼딩",
+    "rating": 7.9,
+    "reviews": 11572,
+    "price": null,
+    "url": "https://naver.me/5MvRxoeu",
+    "img": "img/taipei-03.jpg",
+    "keys": "hotel midtown richardson no. 4, xiushan street 타이베이 시"
+  },
+  {
+    "id": "taipei-04",
+    "city": "taipei",
+    "ord": 4,
+    "name": "리젠트 타이베이",
+    "nameEn": "Regent Taipei",
+    "star": 5,
+    "area": "타이베이 · 중산구",
+    "rating": 9.1,
+    "reviews": 931,
+    "price": null,
+    "url": "https://naver.me/xRgeXNRU",
+    "img": "img/taipei-04.jpg",
+    "keys": "regent taipei no.3, ln.39, sec.2 zhongshan n. rd. 타이베이 시"
+  },
+  {
+    "id": "taipei-05",
+    "city": "taipei",
+    "ord": 5,
+    "name": "저스트 슬립 - 시먼딩",
+    "nameEn": "Just Sleep - Ximending",
+    "star": 4,
+    "area": "타이베이 · 시먼딩",
+    "rating": 9.2,
+    "reviews": 3270,
+    "price": null,
+    "url": "https://naver.me/GuC2z8Ka",
+    "img": "img/taipei-05.jpg",
+    "keys": "just sleep - ximending 5f, no. 41, sec. 1, zhonghua rd. 타이베이 시"
+  },
+  {
+    "id": "taipei-06",
+    "city": "taipei",
+    "ord": 6,
+    "name": "시저 파크 호텔 타이베이",
+    "nameEn": "Caesar Park Hotel Taipei",
+    "star": 4,
+    "area": "타이베이 · 타이베이역",
+    "rating": 8.4,
+    "reviews": 5939,
+    "price": null,
+    "url": "https://naver.me/5SKhCbxm",
+    "img": "img/taipei-06.jpg",
+    "keys": "caesar park hotel taipei 38 chung hsiao west road section 1 타이베이 시"
+  },
+  {
+    "id": "taipei-07",
+    "city": "taipei",
+    "ord": 7,
+    "name": "솔라리아 니시테츠 호텔 타이베이 시먼",
+    "nameEn": "Solaria Nishitetsu Hotel Taipei Ximen",
+    "star": 4,
+    "area": "타이베이 · 시먼딩",
+    "rating": 9.1,
+    "reviews": 795,
+    "price": null,
+    "url": "https://naver.me/5qLQvNhf",
+    "img": "img/taipei-07.jpg",
+    "keys": "solaria nishitetsu hotel taipei ximen no. 88, sec. 1, zhonghua rd., wanhua 타이베이 시"
+  },
+  {
+    "id": "taipei-08",
+    "city": "taipei",
+    "ord": 8,
+    "name": "그랜드 하얏트 타이베이",
+    "nameEn": "Grand Hyatt Taipei",
+    "star": 5,
+    "area": "타이베이 · 신이구",
+    "rating": 8.7,
+    "reviews": 1409,
+    "price": null,
+    "url": "https://naver.me/GKICzFXo",
+    "img": "img/taipei-08.jpg",
+    "keys": "grand hyatt taipei 2 songshou road 타이베이 시"
+  },
+  {
+    "id": "taipei-09",
+    "city": "taipei",
+    "ord": 9,
+    "name": "코스모스 호텔 타이베이",
+    "nameEn": "Cosmos Hotel Taipei",
+    "star": 5,
+    "area": "타이베이 · 타이베이역",
+    "rating": 8.7,
+    "reviews": 5791,
+    "price": null,
+    "url": "https://naver.me/xXnRBcM3",
+    "img": "img/taipei-09.jpg",
+    "keys": "cosmos hotel taipei no.43, sec. 1, zhongxiao w. rd. 타이베이 시"
+  },
+  {
+    "id": "taipei-10",
+    "city": "taipei",
+    "ord": 10,
+    "name": "소테츠 그랜드 프레사 타이베이 시먼",
+    "nameEn": "Sotetsu Grand Fresa Taipei Ximen",
+    "star": 4,
+    "area": "타이베이 · 시먼딩",
+    "rating": 9.2,
+    "reviews": 347,
+    "price": null,
+    "url": "https://naver.me/5eDSrEHI",
+    "img": "img/taipei-10.jpg",
+    "keys": "sotetsu grand fresa taipei ximen no. 57, section 1, zhonghua road 타이베이 시"
+  },
+  {
+    "id": "hongkong-01",
+    "city": "hongkong",
+    "ord": 1,
+    "name": "더 솔즈베리 - YMCA 오브 홍콩",
+    "nameEn": "The Salisbury - Ymca Of Hong Kong",
+    "star": 4,
+    "area": "홍콩 · 야우침몽",
+    "rating": 8.9,
+    "reviews": 4200,
+    "price": null,
+    "url": "https://naver.me/xwoIpigH",
+    "img": "img/hongkong-01.jpg",
+    "keys": "the salisbury - ymca of hong kong 41 salisbury road 야우 침 몽"
+  },
+  {
+    "id": "hongkong-02",
+    "city": "hongkong",
+    "ord": 2,
+    "name": "호프웰 호텔",
+    "nameEn": "Hopewell Hotel",
+    "star": 5,
+    "area": "홍콩 · 완차이",
+    "rating": 9.1,
+    "reviews": 1378,
+    "price": null,
+    "url": "https://naver.me/GQGCOojI",
+    "img": "img/hongkong-02.jpg",
+    "keys": "hopewell hotel 15 kennedy road 완 차이"
+  },
+  {
+    "id": "hongkong-03",
+    "city": "hongkong",
+    "ord": 3,
+    "name": "베스트 웨스턴 플러스 호텔 홍콩",
+    "nameEn": "Best Western Plus Hotel Hong Kong",
+    "star": 4,
+    "area": "홍콩 · 중시구",
+    "rating": 7.6,
+    "reviews": 4395,
+    "price": null,
+    "url": "https://naver.me/xIFmBuWs",
+    "img": "img/hongkong-03.jpg",
+    "keys": "best western plus hotel hong kong 308 des voeux road west 중시 구"
+  },
+  {
+    "id": "hongkong-04",
+    "city": "hongkong",
+    "ord": 4,
+    "name": "디즈니 익스플로러스 로지",
+    "nameEn": "Disney Explorers Lodge",
+    "star": 5,
+    "area": "홍콩 · 아일랜즈",
+    "rating": 9.2,
+    "reviews": 4535,
+    "price": null,
+    "url": "https://naver.me/Fdq5eP1Z",
+    "img": "img/hongkong-04.jpg",
+    "keys": "disney explorers lodge hong kong disneyland resort 아일랜즈"
+  },
+  {
+    "id": "hongkong-05",
+    "city": "hongkong",
+    "ord": 5,
+    "name": "호텔 알렉산드라",
+    "nameEn": "Hotel Alexandra",
+    "star": 4,
+    "area": "홍콩 · 둥구",
+    "rating": 8.5,
+    "reviews": 2065,
+    "price": null,
+    "url": "https://naver.me/x3cKdp9m",
+    "img": "img/hongkong-05.jpg",
+    "keys": "hotel alexandra 32 city garden road, north point 둥 구"
+  },
+  {
+    "id": "hongkong-06",
+    "city": "hongkong",
+    "ord": 6,
+    "name": "아이클럽 AMTD 셩완 호텔",
+    "nameEn": "iclub AMTD Sheung Wan Hotel",
+    "star": 4,
+    "area": "홍콩 · 중시구",
+    "rating": 8.9,
+    "reviews": 1697,
+    "price": null,
+    "url": "https://naver.me/x0OgkfHo",
+    "img": "img/hongkong-06.jpg",
+    "keys": "iclub amtd sheung wan hotel 5 bonham strand west 중시 구"
+  },
+  {
+    "id": "hongkong-07",
+    "city": "hongkong",
+    "ord": 7,
+    "name": "아이클럽 셩완 호텔",
+    "nameEn": "iclub Sheung Wan Hotel",
+    "star": 4,
+    "area": "홍콩 · 중시구",
+    "rating": 8.4,
+    "reviews": 2334,
+    "price": null,
+    "url": "https://naver.me/GLhLxfsZ",
+    "img": "img/hongkong-07.jpg",
+    "keys": "iclub sheung wan hotel 138 bonham strand 중시 구"
+  },
+  {
+    "id": "hongkong-08",
+    "city": "hongkong",
+    "ord": 8,
+    "name": "하버 그랜드 홍콩",
+    "nameEn": "Harbour Grand Hong Kong",
+    "star": 5,
+    "area": "홍콩 · 둥구",
+    "rating": 8.5,
+    "reviews": 6330,
+    "price": null,
+    "url": "https://naver.me/FZoLBeGj",
+    "img": "img/hongkong-08.jpg",
+    "keys": "harbour grand hong kong 23, oil street, north point 둥 구"
+  },
+  {
+    "id": "hongkong-09",
+    "city": "hongkong",
+    "ord": 9,
+    "name": "페이지148",
+    "nameEn": "Page148",
+    "star": 4,
+    "area": "홍콩 · 야우침몽",
+    "rating": 9.0,
+    "reviews": 2970,
+    "price": null,
+    "url": "https://naver.me/GsBrfSuX",
+    "img": "img/hongkong-09.jpg",
+    "keys": "page148 148 austin road, tsim sha tsui 야우 침 몽"
+  },
+  {
+    "id": "hongkong-10",
+    "city": "hongkong",
+    "ord": 10,
+    "name": "로얄 플라자 호텔",
+    "nameEn": "Royal Plaza Hotel",
+    "star": 5,
+    "area": "홍콩 · 주룽청",
+    "rating": 9.0,
+    "reviews": 8073,
+    "price": null,
+    "url": "https://naver.me/52aKyLnZ",
+    "img": "img/hongkong-10.jpg",
+    "keys": "royal plaza hotel 193 prince edward road west 주룽청"
+  },
+  {
+    "id": "shanghai-01",
+    "city": "shanghai",
+    "ord": 1,
+    "name": "그랜드 센트럴 호텔 상하이",
+    "nameEn": "Grand Central Hotel Shanghai, WorldHotels Elite",
+    "star": 5,
+    "area": "상하이 · 난징로",
+    "rating": 9.1,
+    "reviews": 2582,
+    "price": null,
+    "url": "https://naver.me/GLhLx7ph",
+    "img": "img/shanghai-01.jpg",
+    "keys": "grand central hotel shanghai, worldhotels elite 505 jiujiang road 상하이시 상하이"
+  },
+  {
+    "id": "shanghai-02",
+    "city": "shanghai",
+    "ord": 2,
+    "name": "센트럴 호텔 상하이",
+    "nameEn": "Central Hotel Shanghai, WorldHotels Distinctive",
+    "star": 4,
+    "area": "상하이 · 난징로",
+    "rating": 8.9,
+    "reviews": 2284,
+    "price": null,
+    "url": "https://naver.me/GprEH7N0",
+    "img": "img/shanghai-02.jpg",
+    "keys": "central hotel shanghai, worldhotels distinctive no 555 jiujiang road 상하이시 상하이"
+  },
+  {
+    "id": "shanghai-03",
+    "city": "shanghai",
+    "ord": 3,
+    "name": "디 이튼 호텔 상하이",
+    "nameEn": "The Eton Hotel",
+    "star": 4,
+    "area": "상하이 · 푸둥",
+    "rating": 8.9,
+    "reviews": 1478,
+    "price": null,
+    "url": "https://naver.me/5c8RUo5f",
+    "img": "img/shanghai-03.jpg",
+    "keys": "the eton hotel 535 pudong avenue 상하이시 상하이"
+  },
+  {
+    "id": "shanghai-04",
+    "city": "shanghai",
+    "ord": 4,
+    "name": "래디슨 컬렉션 하이랜드 상하이",
+    "nameEn": "Radisson Collection Htl Hyland Shanghai",
+    "star": 4,
+    "area": "상하이 · 인민광장",
+    "rating": 8.8,
+    "reviews": 2942,
+    "price": null,
+    "url": "https://naver.me/FJOeER2m",
+    "img": "img/shanghai-04.jpg",
+    "keys": "radisson collection htl hyland shanghai 505 nanjing road east 상하이시 상하이"
+  },
+  {
+    "id": "shanghai-05",
+    "city": "shanghai",
+    "ord": 5,
+    "name": "노보텔 상하이 클로버",
+    "nameEn": "Novotel Shanghai Clover",
+    "star": 4,
+    "area": "상하이 · 푸둥",
+    "rating": 8.7,
+    "reviews": 468,
+    "price": null,
+    "url": "https://naver.me/GcAzkGby",
+    "img": "img/shanghai-05.jpg",
+    "keys": "novotel shanghai clover building no 1, lane 3188 상하이시 상하이"
+  },
+  {
+    "id": "shanghai-06",
+    "city": "shanghai",
+    "ord": 6,
+    "name": "그랜드 하얏트 상하이",
+    "nameEn": "Grand Hyatt Shanghai",
+    "star": 5,
+    "area": "상하이 · 루자쭈이",
+    "rating": 8.5,
+    "reviews": 873,
+    "price": null,
+    "url": "https://naver.me/5MvRxZUA",
+    "img": "img/shanghai-06.jpg",
+    "keys": "grand hyatt shanghai 88 century avenue 상하이시 상하이"
+  },
+  {
+    "id": "shanghai-07",
+    "city": "shanghai",
+    "ord": 7,
+    "name": "노보텔 상하이 아틀란티스",
+    "nameEn": "Novotel Shanghai Atlantis",
+    "star": 4,
+    "area": "상하이 · 푸둥",
+    "rating": 9.0,
+    "reviews": 3769,
+    "price": null,
+    "url": "https://naver.me/x4l5DzHR",
+    "img": "img/shanghai-07.jpg",
+    "keys": "novotel shanghai atlantis 728 pu dong avenue 상하이시 상하이"
+  },
+  {
+    "id": "shanghai-08",
+    "city": "shanghai",
+    "ord": 8,
+    "name": "하얏트 온 더 번드",
+    "nameEn": "Hyatt On The Bund",
+    "star": 5,
+    "area": "상하이 · 북외탄",
+    "rating": 8.5,
+    "reviews": 723,
+    "price": null,
+    "url": "https://naver.me/5Xcr8vUK",
+    "img": "img/shanghai-08.jpg",
+    "keys": "hyatt on the bund 199 huang pu road 상하이시 상하이"
+  },
+  {
+    "id": "shanghai-09",
+    "city": "shanghai",
+    "ord": 9,
+    "name": "토이 스토리 호텔",
+    "nameEn": "Toy Story Hotel",
+    "star": 5,
+    "area": "상하이 · 디즈니리조트",
+    "rating": null,
+    "reviews": null,
+    "price": null,
+    "url": "https://naver.me/5Hyl2IE9",
+    "img": "img/shanghai-09.jpg",
+    "keys": "toy story hotel no 360 shendi west road 상하이시 상하이"
+  },
+  {
+    "id": "shanghai-10",
+    "city": "shanghai",
+    "ord": 10,
+    "name": "상하이 메리어트 마르키스 시티 센터",
+    "nameEn": "Shanghai Marriott Marquis City Centre",
+    "star": 5,
+    "area": "상하이 · 인민광장",
+    "rating": 9.3,
+    "reviews": 2012,
+    "price": null,
+    "url": "https://naver.me/5JqjrFVu",
+    "img": "img/shanghai-10.jpg",
+    "keys": "shanghai marriott marquis city centre 555 middle xizang road 상하이시 상하이"
   }
 ];
 
@@ -836,6 +1755,7 @@
     return TABS[0];
   }
   function tabItems(key){
+    if(key === 'all') return HOTELS.slice();
     return HOTELS.filter(function(h){ return h.city === key; });
   }
   function getFav(id){
@@ -921,7 +1841,7 @@
     var q = state.q.trim().toLowerCase();
     var searching = q.length > 0;
     var list = HOTELS.filter(function(h){
-      if(!searching && !state.favOnly && h.city !== state.tab) return false;
+      if(!searching && !state.favOnly && state.tab !== 'all' && h.city !== state.tab) return false;
       if(state.favOnly && !getFav(h.id)) return false;
       if(!q) return true;
       var hay = (h.name + ' ' + (h.nameEn || '') + ' ' + h.area + ' ' + (h.keys || '')).toLowerCase();
@@ -945,6 +1865,12 @@
       resultLine.innerHTML = '전체 도시에서 <b>' + esc(state.q.trim()) + '</b> 검색 결과 <b>' + list.length + '</b>곳' + (state.favOnly ? ' · 찜한 곳만' : '');
     } else if(state.favOnly){
       resultLine.innerHTML = '♥ 전체 도시 찜한 호텔 <b>' + list.length + '</b>곳';
+    } else if(state.tab === 'all'){
+      var allPrices = HOTELS.filter(function(h){ return h.price != null; }).map(function(h){ return h.price; });
+      var allMin = allPrices.length ? Math.min.apply(null, allPrices) : null;
+      var atxt = '🌏 전체 도시 <b>' + list.length + '</b>곳 · <b>10개 도시</b>';
+      if(allMin != null) atxt += ' · 최저 <b>' + fmt(allMin) + '원~</b>';
+      resultLine.innerHTML = atxt;
     } else {
       var cityList = tabItems(state.tab);
       var prices = cityList.filter(function(h){ return h.price != null; }).map(function(h){ return h.price; });
