@@ -27,6 +27,7 @@
     }
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0; background:var(--ground); color:var(--text);
@@ -58,13 +59,43 @@
   #q::-webkit-search-cancel-button{-webkit-appearance:none}
   .search-ico{position:absolute; left:14px; top:50%; width:18px; height:18px; margin-top:-9px; color:var(--quiet); pointer-events:none;}
 
+  /* main category bar + sticky nav */
+  .stickytop{position:sticky; top:0; z-index:8; margin:10px -16px 0; padding:8px 16px 6px; background:var(--ground);}
+  .catbar{display:flex; flex-wrap:wrap; gap:4px; padding:4px; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:14px;}
+  .cattab{
+    appearance:none; border:0; flex:1 1 auto; min-width:0; height:44px; padding:0 10px; border-radius:10px;
+    background:#FFFFFF; color:#1E3A8A; font:inherit; font-size:13.5px; font-weight:800; letter-spacing:-.01em;
+    display:inline-flex; align-items:center; justify-content:center; gap:5px; white-space:nowrap; cursor:pointer;
+    box-shadow:0 0 0 1px rgba(30,64,175,.10) inset;
+    transition:transform .12s ease-out, background .12s ease-out, color .12s ease-out;
+  }
+  .cattab .ccnt{font-size:11.5px; font-weight:700; opacity:.8}
+  .cattab.on{background:#1D4ED8; color:#FFFFFF; box-shadow:0 0 0 1px #1D4ED8 inset;}
+  .cattab.on .ccnt{opacity:.95}
+  .cattab:active{transform:scale(.97)}
+
   /* city tabs */
   .tabs{
-    position:sticky; top:0; z-index:6; display:flex; gap:8px;
-    overflow-x:auto; margin:10px -16px 0; padding:6px 16px 6px;
-    background:var(--ground); scrollbar-width:none;
+    display:flex; gap:8px;
+    overflow-x:auto; margin:8px -16px 0; padding:2px 16px;
+    background:transparent; scrollbar-width:none;
   }
   .tabs::-webkit-scrollbar{display:none}
+
+  /* travel category chips */
+  .chips{display:flex; gap:8px; overflow-x:auto; margin:8px -16px 0; padding:2px 16px; scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    appearance:none; border:0; flex:0 0 auto; height:40px; padding:0 14px; border-radius:999px;
+    background:var(--card); color:var(--text); font:inherit; font-size:13.5px; font-weight:700; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:5px; cursor:pointer;
+    box-shadow:0 0 0 1px var(--line) inset;
+    transition:transform .12s ease-out, background .12s ease-out, color .12s ease-out;
+  }
+  .chip .cnt{font-size:11.5px; font-weight:700; opacity:.65}
+  .chip.on{background:#1D4ED8; color:#FFFFFF; box-shadow:0 0 0 1px #1D4ED8 inset;}
+  .chip.on .cnt{opacity:.9}
+  .chip:active{transform:scale(.97)}
   .tab{
     appearance:none; border:0; background:var(--fill); color:var(--text);
     font:inherit; font-size:14.5px; font-weight:800; height:44px; padding:0 15px;
@@ -173,6 +204,25 @@
   }
   .buy .arr{font-size:15px; line-height:1;}
 
+  /* travel partner cards */
+  #travelPane .result-line{margin-top:12px;}
+  a.tcard{
+    text-decoration:none; color:inherit; min-width:0;
+    background:var(--card); border-radius:18px; box-shadow:0 0 0 1px var(--line);
+    padding:14px 16px; display:flex; flex-direction:column; gap:6px;
+    transition:transform .12s ease-out;
+  }
+  a.tcard:active{transform:scale(.99);}
+  .thead{display:flex; align-items:center; flex-wrap:wrap; gap:5px 7px; min-width:0;}
+  .tname{margin:0; font-size:17px; font-weight:800; letter-spacing:-.01em; line-height:1.3;}
+  .tcat{font-size:11.5px; font-weight:700; color:var(--quiet); background:var(--fill); border-radius:999px; padding:4px 9px; line-height:1.15;}
+  .tbdg{font-size:11.5px; font-weight:800; color:#92400E; background:#FEF3C7; border-radius:999px; padding:4px 9px; line-height:1.15;}
+  @media (prefers-color-scheme: dark){ .tbdg{color:#FFD98A; background:rgba(255,196,107,.16);} }
+  .tdesc{margin:0; font-size:14.5px; font-weight:700; line-height:1.45;}
+  .thint{margin:0; font-size:12.5px; color:var(--quiet); line-height:1.5;}
+  .trow{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:5px;}
+  .thost{font-size:12px; color:var(--faint); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+
   .empty{padding:34px 8px; text-align:center; color:var(--quiet); font-size:14px; line-height:1.7;}
   .empty b{color:var(--text);}
 
@@ -189,19 +239,29 @@
 <div class="wrap">
   <header>
     <div class="title-row">
-      <h1>🏨 아시아 인기 호텔 100곳 비교표</h1>
-      <span class="date-badge">2026.12.28 기준 · 네이버 여행 커넥트</span>
+      <h1 id="pageTitle">🏨 아시아 인기 호텔 100곳 비교표</h1>
+      <span class="date-badge" id="dateBadge">2026.12.28 기준 · 네이버 여행 커넥트</span>
     </div>
-    <p class="scope"><b>한국 · 일본 · 베트남 · 태국 · 대만 · 홍콩 · 중국</b> 10개 도시 인기 호텔 100곳을 한 화면에서 비교하고 <b>네이버 여행 커넥트</b>로 바로 예약하세요.</p>
-    <p class="top-note">가격은 네이버 여행 커넥트 기준 시작가(2026.12.28)이며, 날짜·인원·예약처에 따라 실시간 변동됩니다. 표시 가격이 없는 호텔은 <b>실시간 최저가 확인</b>으로 안내합니다.</p>
+    <p class="scope" id="scopeHotels"><b>한국 · 일본 · 베트남 · 태국 · 대만 · 홍콩 · 중국</b> 10개 도시 인기 호텔 100곳을 한 화면에서 비교하고 <b>네이버 여행 커넥트</b>로 바로 예약하세요.</p>
+    <p class="top-note" id="noteHotels">가격은 네이버 여행 커넥트 기준 시작가(2026.12.28)이며, 날짜·인원·예약처에 따라 실시간 변동됩니다. 표시 가격이 없는 호텔은 <b>실시간 최저가 확인</b>으로 안내합니다.</p>
+    <p class="scope" id="scopeTravel" hidden><b>클룩 · 아고다 · 마이리얼트립 · 유심사 · Airalo · 도요타렌트카</b> 등 여행사·eSIM·렌터카 15곳을 한 화면에 모았습니다. 원하는 곳을 누르면 해당 사이트로 바로 이동합니다.</p>
+    <p class="top-note" id="noteTravel" hidden>서비스 특징·요금은 각 사이트 기준이며 시점·조건에 따라 달라집니다. 예약 전 해당 사이트에서 최종 조건을 확인해 주세요.</p>
   </header>
 
-  <div class="controls">
+  <div class="stickytop">
+    <div class="catbar" id="catbar" role="tablist" aria-label="메인 카테고리">
+      <button type="button" class="cattab on" role="tab" data-cat="hotels" aria-selected="true">🏨 호텔 100곳</button>
+      <button type="button" class="cattab" role="tab" data-cat="travel" aria-selected="false">✈️ 여행사·eSIM·렌터카 <span class="ccnt" id="travelCnt">(15)</span></button>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="도시 탭"></div>
+    <div class="chips" id="travelChips" role="group" aria-label="여행 서비스 분류" hidden></div>
+  </div>
+
+  <div class="controls" id="hotelControls">
     <div class="search-row">
       <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="호텔명·지역 검색 (긴자, 난바, 미케비치…)" aria-label="호텔명·지역 검색">
     </div>
-    <div class="tabs" id="tabs" role="tablist" aria-label="도시 탭"></div>
     <div class="toolrow">
       <div class="sorts" id="sorts" role="group" aria-label="정렬">
         <button type="button" class="sort on" data-sort="price_asc" aria-pressed="true">가격 낮은 순</button>
@@ -215,8 +275,15 @@
 
   <section class="list" id="list" aria-live="polite"></section>
 
-  <p class="ftc"><b>이 페이지는 네이버 브랜드 커넥트(여행 커넥트) 활동의 일환으로, 예약 발생 시 일정액의 수수료를 제공받습니다.</b> 표시 가격은 2026.12.28 캡처 기준 1박 시작가이며 실제 결제 금액은 아닙니다. 날짜·인원·객실·예약처에 따라 요금이 달라지므로 예약 전 네이버 페이지에서 최종 금액을 확인해 주세요.</p>
-  <p class="footnote">서울·후쿠오카·오사카 30곳은 캡처 시작가 표시 · 도쿄 10곳과 신규 6개 도시 60곳은 캡처 가격이 없어 '실시간 최저가 확인'으로 표기<br>호텔 정보(성급·평점·지역)는 네이버 호텔 페이지 기준입니다.</p>
+  <p class="ftc" id="hotelFtc"><b>이 페이지는 네이버 브랜드 커넥트(여행 커넥트) 활동의 일환으로, 예약 발생 시 일정액의 수수료를 제공받습니다.</b> 표시 가격은 2026.12.28 캡처 기준 1박 시작가이며 실제 결제 금액은 아닙니다. 날짜·인원·객실·예약처에 따라 요금이 달라지므로 예약 전 네이버 페이지에서 최종 금액을 확인해 주세요.</p>
+  <p class="footnote" id="hotelFootnote">서울·후쿠오카·오사카 30곳은 캡처 시작가 표시 · 도쿄 10곳과 신규 6개 도시 60곳은 캡처 가격이 없어 '실시간 최저가 확인'으로 표기<br>호텔 정보(성급·평점·지역)는 네이버 호텔 페이지 기준입니다.</p>
+
+  <div id="travelPane" hidden>
+    <p class="result-line" id="travelResult"></p>
+    <section class="list tlist" id="travelList" aria-live="polite"></section>
+    <p class="ftc"><b>이 포스팅은 제휴마케팅이 포함된 광고로 커미션을 지급 받습니다.</b> 서비스 이용 조건·요금은 각 사이트 기준이며, 예약 전 최종 금액과 취소·환불 규정을 확인해 주세요.</p>
+    <p class="footnote">여행사·eSIM·렌터카 15곳 · 2026.12.30 링크 확인<br>제공 서비스와 특징은 각 사업자 홈페이지 기준입니다.</p>
+  </div>
 </div>
 
 <script>
@@ -233,6 +300,33 @@
     { key:'taipei',   icon:'🇹🇼', label:'타이베이', en:'Taipei' },
     { key:'hongkong', icon:'🇭🇰', label:'홍콩',     en:'Hong Kong' },
     { key:'shanghai', icon:'🇨🇳', label:'상하이',   en:'Shanghai' }
+  ];
+
+  var TCHIPS = [
+    { key:'all',  label:'전체' },
+    { key:'stay', label:'숙소·패키지' },
+    { key:'tour', label:'투어·티켓' },
+    { key:'esim', label:'eSIM·데이터' },
+    { key:'car',  label:'렌터카' }
+  ];
+  var TCAT = { stay:'숙소·패키지', tour:'투어·티켓', esim:'eSIM·데이터', car:'렌터카' };
+
+  var TRAVEL = [
+    { id:'klook', name:'클룩', host:'klook.com', cat:'tour', desc:'일본·동남아 투어·교통패스 최저가', hint:'한국어 페이지 · 실시간 예약', url:'https://linkmoa.kr/click.php?m=klook&a=A100709464&l=0000' },
+    { id:'myrealtrip', name:'마이리얼트립', host:'myrealtrip.com', cat:'stay', desc:'숙소·패키지·투어·eSIM을 한 앱에서', hint:'국내·해외 여행 통합 예약', url:'https://linkmoa.kr/click.php?m=myrealtrip&a=A100709464&l=0000' },
+    { id:'agoda', name:'아고다', host:'agoda.com', cat:'stay', desc:'아시아 전역 호텔·리조트 최저가 검색', hint:'', url:'https://lpweb.kr/click.php?m=agoda&a=A100709464&l=0000' },
+    { id:'hotelskr', name:'호텔스닷컴', host:'hotels.com', cat:'stay', desc:'해외 호텔·리조트 회원 전용가', hint:'', url:'https://newtip.net/click.php?m=hotelskr&a=A100709464&l=0000' },
+    { id:'rakutentr', name:'라쿠텐 트래블', host:'travel.rakuten.com', cat:'stay', desc:'일본 호텔·료칸, 일본 렌터카까지', hint:'일본 여행 특화', url:'https://linkmoa.kr/click.php?m=rakutentr&a=A100709464&l=0000' },
+    { id:'kkday', name:'케이케이데이', host:'kkday.com', cat:'tour', desc:'일본·아시아 현지 투어·입장권 예약', hint:'', url:'https://lase.kr/click.php?m=kkday&a=A100709464&l=0000' },
+    { id:'yanolja', name:'NOL', host:'nol.yanolja.com', cat:'stay', desc:'국내·해외 숙소·레저 실시간 예약', badge:'앱 전용', hint:'NOL 앱에서 예약할 때 적용됩니다.', url:'https://lpweb.kr/click.php?m=yanolja&a=A100709464&l=0000' },
+    { id:'expedia', name:'익스피디아', host:'expedia.co.kr', cat:'stay', desc:'해외 호텔·항공·패키지 검색', badge:'PC 전용', hint:'PC에서 예약할 때 적용됩니다.', url:'https://bestmore.net/click.php?m=expedia&a=A100709464&l=0000' },
+    { id:'usimsa', name:'유심사', host:'usimsa.com', cat:'esim', desc:'해외 유심·eSIM 요금 비교 최저가', hint:'', url:'https://lpweb.kr/click.php?m=usimsa&a=A100709464&l=0000' },
+    { id:'dosirak1', name:'도시락이심', host:'dosirakesim.com', cat:'esim', desc:'일본·베트남·중국 등 eSIM 즉시 설치', hint:'QR 스캔 또는 앱 설치로 바로 개통', url:'https://lpweb.kr/click.php?m=dosirak1&a=A100709464&l=0000' },
+    { id:'airalo', name:'Airalo', host:'airalo.com', cat:'esim', desc:'200여 개국 글로벌 eSIM', hint:'출국 전 미리 설치', url:'https://newtip.net/click.php?m=airalo&a=A100709464&l=0000' },
+    { id:'toyotarent', name:'도요타렌트카', host:'japantoyotarent.co.kr', cat:'car', desc:'일본 공항·역 도요타 렌터카 한국어 예약', hint:'일본 전국 지점 · 국제운전면허증 필수', url:'https://lase.kr/click.php?m=toyotarent&a=A100709464&l=0000' },
+    { id:'jejupass', name:'제주패스', host:'jejupass.com', cat:'car', desc:'제주·오키나와·후쿠오카 렌터카 최저가 비교', hint:'제주공항 렌터카부터 일본 렌터카까지', url:'https://lase.kr/click.php?m=jejupass&a=A100709464&l=0000' },
+    { id:'072com', name:'땡처리닷컴', host:'ttang.com', cat:'stay', desc:'출발 임박 패키지·항공권 땡처리 특가', hint:'한정 좌석 · 마감 임박 상품', url:'https://newtip.net/click.php?m=072com&a=A100709464&l=0000' },
+    { id:'traveloka', name:'트래블로카', host:'traveloka.com', cat:'stay', desc:'동남아 호텔·항공권 최저가', hint:'', url:'https://lpweb.kr/click.php?m=traveloka&a=A100709464&l=0000' }
   ];
 
   var HOTELS = [
@@ -1798,7 +1892,7 @@
   }
 ];
 
-  var state = { tab:'osaka', sort:'price_asc', q:'', favOnly:false };
+  var state = { cat:'hotels', tab:'osaka', sort:'price_asc', q:'', favOnly:false, tchip:'all' };
   var tabsEl = document.getElementById('tabs');
   var listEl = document.getElementById('list');
   var sortsEl = document.getElementById('sorts');
@@ -1806,6 +1900,12 @@
   var favFilterEl = document.getElementById('favFilter');
   var favCountEl = document.getElementById('favCount');
   var resultLine = document.getElementById('resultLine');
+  var catbarEl = document.getElementById('catbar');
+  var pageTitleEl = document.getElementById('pageTitle');
+  var dateBadgeEl = document.getElementById('dateBadge');
+  var travelChipsEl = document.getElementById('travelChips');
+  var travelListEl = document.getElementById('travelList');
+  var travelResultEl = document.getElementById('travelResult');
   var storeOK = true;
   try { localStorage.setItem('__hotel_probe','1'); localStorage.removeItem('__hotel_probe'); } catch(e){ storeOK = false; }
 
@@ -1844,6 +1944,69 @@
       '<span class="cnt">(' + tabItems(t.key).length + ')</span>';
     tabsEl.appendChild(b);
   });
+
+  /* travel partners */
+  function travelItems(key){
+    if(key === 'all') return TRAVEL.slice();
+    return TRAVEL.filter(function(t){ return t.cat === key; });
+  }
+  TCHIPS.forEach(function(c){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip' + (c.key === state.tchip ? ' on' : '');
+    b.setAttribute('data-chip', c.key);
+    b.setAttribute('aria-pressed', c.key === state.tchip ? 'true' : 'false');
+    b.innerHTML = esc(c.label) + '<span class="cnt">' + travelItems(c.key).length + '</span>';
+    travelChipsEl.appendChild(b);
+  });
+  document.getElementById('travelCnt').textContent = '(' + TRAVEL.length + ')';
+
+  function travelCardHTML(t){
+    return '' +
+      '<a class="tcard" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<div class="thead">' +
+          '<h2 class="tname">' + esc(t.name) + '</h2>' +
+          '<span class="tcat">' + esc(TCAT[t.cat]) + '</span>' +
+          (t.badge ? '<span class="tbdg">' + esc(t.badge) + '</span>' : '') +
+        '</div>' +
+        '<p class="tdesc">' + esc(t.desc) + '</p>' +
+        (t.hint ? '<p class="thint">' + esc(t.hint) + '</p>' : '') +
+        '<div class="trow">' +
+          '<span class="thost">' + esc(t.host) + '</span>' +
+          '<span class="buy">바로가기 <span class="arr" aria-hidden="true">→</span></span>' +
+        '</div>' +
+      '</a>';
+  }
+
+  function renderTravel(){
+    var list = travelItems(state.tchip);
+    var label = '';
+    TCHIPS.forEach(function(c){ if(c.key === state.tchip) label = c.label; });
+    travelResultEl.innerHTML = (state.tchip === 'all' ? '✈️ 여행사·eSIM·렌터카 ' + '<b>' + list.length + '</b>곳'
+      : '✈️ ' + esc(label) + ' <b>' + list.length + '</b>곳');
+    travelListEl.innerHTML = list.map(travelCardHTML).join('');
+  }
+
+  var CATMETA = {
+    hotels: { title:'🏨 아시아 인기 호텔 100곳 비교표', badge:'2026.12.28 기준 · 네이버 여행 커넥트' },
+    travel: { title:'✈️ 여행사·eSIM·렌터카 바로가기', badge:'2026.12.30 기준 · 여행 15곳' }
+  };
+  var CATELLS = {
+    hotels: ['hotelControls','list','hotelFtc','hotelFootnote','tabs','scopeHotels','noteHotels'],
+    travel: ['travelPane','travelChips','scopeTravel','noteTravel']
+  };
+  function setCat(cat){
+    if(cat === state.cat) return;
+    state.cat = cat;
+    ['hotels','travel'].forEach(function(c){
+      var on = c === cat;
+      CATELLS[c].forEach(function(id){ var el = document.getElementById(id); if(el) el.hidden = !on; });
+      var b = catbarEl.querySelector('.cattab[data-cat="' + c + '"]');
+      if(b){ b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); }
+    });
+    pageTitleEl.textContent = CATMETA[cat].title;
+    dateBadgeEl.textContent = CATMETA[cat].badge;
+    if(cat === 'travel') renderTravel(); else render();
+  }
 
   function cardHTML(h){
     var fav = getFav(h.id);
@@ -1982,6 +2145,22 @@
 
   qEl.addEventListener('input', function(){ state.q = qEl.value; render(); });
 
+  catbarEl.addEventListener('click', function(e){
+    var b = e.target.closest('.cattab'); if(!b) return;
+    setCat(b.getAttribute('data-cat'));
+  });
+
+  travelChipsEl.addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    var key = b.getAttribute('data-chip');
+    if(key === state.tchip) return;
+    state.tchip = key;
+    Array.prototype.forEach.call(travelChipsEl.querySelectorAll('.chip'), function(x){
+      var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderTravel();
+  });
+
   listEl.addEventListener('click', function(e){
     var b = e.target.closest('.fav'); if(!b) return;
     var id = b.getAttribute('data-fav');
@@ -1995,6 +2174,7 @@
 
   updateFavUI();
   render();
+  renderTravel();
 })();
 </script>
 </body>
