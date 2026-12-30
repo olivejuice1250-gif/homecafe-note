@@ -3,21 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="식당·배달, 카페·베이커리, 일반 가정을 위한 비품 단가표. 위생장갑, 물티슈, 키친타올, 냅킨, 주방세제, 락스, 종이컵, 젓가락, 위생롤백, 아이스컵, 빨대, 컵홀더, 시럽펌프, 왁스페이퍼, 화장지, 세탁세제, 섬유유연제, 지퍼백, 수세미, 행주, 거름망을 장당·개당·L당 단가로 비교합니다.">
+<meta name="description" content="식당·배달, 카페·베이커리, 일반 가정, 매장·사무실, 미용·뷰티, 자취생 알뜰 6개 업종 비품 60종 단가표. 위생장갑, 물티슈, 키친타올, 냅킨, 주방세제, 락스, 종이컵, 젓가락, 위생롤백, 아이스컵, 빨대, 컵홀더, 시럽펌프, 화장지, 세탁세제, 지퍼백, 수세미, 거름망, 감열지, 복사용지, 박스테이프, 뽁뽁이, 택배박스, 니트릴장갑, 헤어캡, 면봉, 화장솜, 페이스타올, 파마지, 귀마개, 건전지, 캡슐세제를 장당·개당·L당·롤당 단가로 비교합니다.">
 <title>사장님 비품 단가표</title>
 <style>
   :root{
-    --ground:#F6F7F9; --card:#FFFFFF; --fill:#F3F4F6;
+    --ground:#F6F7F9; --card:#FFFFFF; --fill:#F3F4F6; --line:#E5E7EB;
     --text:#111214; --quiet:#62676F; --faint:#9AA0A8;
     --key:#000000; --on-key:#FFFFFF;
     --green:#0E7A3C;
+    /* 단가 강조(빨간 글씨) */
+    --unit-red:#DC2626; --unit-bg:#FEF2F2; --unit-line:#FECACA;
+    /* 상단 카테고리 메뉴(연한 파란색 바) */
+    --cat-bg:#EFF6FF; --cat-line:#BFDBFE; --cat-on:#1D4ED8; --cat-on-text:#FFFFFF;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --ground:#101114; --card:#1B1D22; --fill:rgb(255 255 255 / .07);
+      --ground:#101114; --card:#1B1D22; --fill:rgb(255 255 255 / .07); --line:rgb(255 255 255 / .14);
       --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
       --key:#F4F5F7; --on-key:#111214;
       --green:#4CC27B;
+      --unit-red:#F87171; --unit-bg:rgb(248 113 113 / .12); --unit-line:rgb(248 113 113 / .35);
+      --cat-bg:rgb(37 99 235 / .14); --cat-line:rgb(96 165 250 / .4); --cat-on:#2563EB; --cat-on-text:#FFFFFF;
     }
   }
   *{box-sizing:border-box}
@@ -28,7 +34,7 @@
     font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:break-word;
     -webkit-tap-highlight-color:transparent;
   }
-  .wrap{max-width:980px; margin:0 auto; padding:18px 16px calc(32px + env(safe-area-inset-bottom));}
+  .wrap{max-width:1120px; margin:0 auto; padding:18px 16px calc(32px + env(safe-area-inset-bottom));}
 
   /* header */
   .title-row{display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px;}
@@ -41,6 +47,46 @@
     font-size:12.5px; line-height:1.55; font-weight:500;
   }
   .ftc b{font-weight:800;}
+
+  /* 쿠팡 공식 바로가기(골든박스 + 쿠팡 검색 박스) */
+  .cpbar{
+    display:flex; flex-direction:column; gap:8px; margin:10px 0 0; padding:10px;
+    border-radius:16px; background:var(--card); border:1px solid var(--line);
+  }
+  .goldbox{
+    display:flex; align-items:center; gap:10px; min-height:48px; padding:8px 12px;
+    border-radius:12px; background:linear-gradient(90deg,#FEF3C7,#FDE68A); color:#7C2D12;
+    text-decoration:none; font-weight:800;
+    transition:transform .12s ease-out;
+  }
+  .goldbox:active{transform:scale(.98)}
+  .goldbox .gb-ico{font-size:20px; line-height:1; flex:0 0 auto;}
+  .goldbox .gb-t{display:flex; flex-direction:column; min-width:0; flex:1;}
+  .goldbox .gb-t b{font-size:14.5px; letter-spacing:-.01em; line-height:1.3;}
+  .goldbox .gb-t small{font-size:11.5px; font-weight:600; color:#92400E; line-height:1.35;}
+  .goldbox .gb-arrow{font-size:18px; font-weight:800; flex:0 0 auto;}
+  .cpsearch{display:flex; gap:6px; min-width:0;}
+  .cpsearch input{
+    flex:1; min-width:0; height:44px; border:1px solid var(--line); border-radius:12px;
+    background:var(--ground); color:var(--text); font:inherit; font-size:14px; padding:0 12px;
+    outline:none; appearance:none;
+  }
+  .cpsearch input::placeholder{color:var(--faint)}
+  .cpsearch input:focus{box-shadow:0 0 0 2px var(--cat-on) inset}
+  .cpsearch input::-webkit-search-cancel-button{-webkit-appearance:none}
+  .cpsearch button{
+    flex:0 0 auto; height:44px; padding:0 14px; border-radius:12px; border:0; cursor:pointer;
+    background:var(--cat-on); color:var(--cat-on-text); font:inherit; font-size:13.5px; font-weight:800; white-space:nowrap;
+    transition:transform .12s ease-out;
+  }
+  .cpsearch button:active{transform:scale(.97)}
+  .cpnote{margin:0; font-size:11.5px; color:var(--quiet); line-height:1.45;}
+  .cpnote b{font-weight:800; color:var(--text);}
+  .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+  @media (prefers-color-scheme: dark){
+    .goldbox{background:linear-gradient(90deg,#3B2F0B,#4A3A0C); color:#FDE68A;}
+    .goldbox .gb-t small{color:#E7C46B;}
+  }
 
   /* controls */
   .controls{background:var(--ground); padding:12px 0 8px;}
@@ -56,34 +102,44 @@
   #q::-webkit-search-cancel-button{-webkit-appearance:none}
   .search-ico{position:absolute; left:14px; top:50%; width:18px; height:18px; margin-top:-9px; color:var(--quiet); pointer-events:none;}
 
-  /* top-level tabs */
-  .tabs{
-    position:sticky; top:0; z-index:6; display:flex; gap:8px;
-    overflow-x:auto; margin:8px -16px 0; padding:6px 16px 6px;
-    background:var(--ground); scrollbar-width:none;
+  /* 1줄 대분류 카테고리 바 — 연한 파란색 영역 */
+  .catbar{
+    position:sticky; top:0; z-index:6;
+    margin:8px -16px 0; padding:8px 16px 10px;
+    background:var(--cat-bg); border-top:1px solid var(--cat-line); border-bottom:1px solid var(--cat-line);
+    min-width:0;
   }
+  .catbar-label{display:block; margin:0 0 6px; font-size:11.5px; font-weight:800; letter-spacing:.02em; color:var(--cat-on);}
+  .tabs{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; min-width:0;}
   .tabs::-webkit-scrollbar{display:none}
   .tab{
-    appearance:none; border:0; background:var(--fill); color:var(--text);
+    appearance:none; border:1px solid var(--cat-line); background:var(--card); color:var(--text);
     font:inherit; font-size:14px; font-weight:800; height:44px; padding:0 14px;
     border-radius:999px; white-space:nowrap; cursor:pointer; flex:0 0 auto;
     display:inline-flex; align-items:center; gap:6px;
     transition:transform .12s ease-out, background .12s ease-out, color .12s ease-out;
   }
-  .tab.on{background:var(--key); color:var(--on-key);}
+  .tab.on{background:var(--cat-on); border-color:var(--cat-on); color:var(--cat-on-text); box-shadow:0 2px 6px rgb(29 78 216 / .25);}
   .tab:active{transform:scale(.97)}
   .tab .cnt{font-size:12px; font-weight:700; opacity:.65;}
-  .tab.on .cnt{opacity:.85}
+  .tab.on .cnt{opacity:.9}
 
   .chips{display:flex; gap:8px; overflow-x:auto; margin:4px -16px 0; padding:2px 16px 4px; scrollbar-width:none;}
   .chips::-webkit-scrollbar{display:none}
-  .chip, .sort{
-    appearance:none; border:0; background:var(--fill); color:var(--text);
+  .chip{
+    appearance:none; border:1px solid var(--line); background:var(--card); color:var(--text);
     font:inherit; font-size:13px; font-weight:700; height:44px; padding:0 14px;
     border-radius:999px; white-space:nowrap; cursor:pointer; flex:0 0 auto;
     transition:transform .12s ease-out, background .12s ease-out, color .12s ease-out;
   }
-  .chip.on, .sort.on{background:var(--key); color:var(--on-key);}
+  .chip.on{background:var(--key); border-color:var(--key); color:var(--on-key);}
+  .sort{
+    appearance:none; border:0; background:transparent; color:var(--quiet);
+    font:inherit; font-size:13px; font-weight:700; height:44px; padding:0 10px;
+    border-radius:999px; white-space:nowrap; cursor:pointer; flex:0 0 auto;
+    transition:transform .12s ease-out, background .12s ease-out, color .12s ease-out;
+  }
+  .sort.on{background:var(--fill); color:var(--text);}
   .chip:active, .sort:active, .buy:active, .reset:active{transform:scale(.97)}
 
   .toolrow{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-top:6px;}
@@ -99,9 +155,9 @@
   }
   .result-line{margin:2px 0 0; font-size:12px; color:var(--quiet);}
 
-  /* list */
-  .list{display:grid; grid-template-columns:1fr; gap:12px; margin-top:8px;}
-  @media (min-width:720px){ .list{grid-template-columns:1fr 1fr;} }
+  /* list — 넓은 화면에서도 카드가 잘리지 않는 반응형 그리드 */
+  .list{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap:12px; margin-top:8px;}
+  .list > *{min-width:0;}
 
   .card{
     background:var(--card); border-radius:20px; padding:6px 14px 12px;
@@ -136,16 +192,21 @@
   .prices{display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:8px;}
   .unit{
     margin:0; display:inline-flex; flex-direction:column; gap:1px;
-    background:var(--fill); border-radius:12px; padding:6px 12px 7px;
+    background:var(--unit-bg); border:1px solid var(--unit-line); border-radius:12px; padding:6px 12px 7px;
     flex:0 0 auto;
   }
-  .unit-label{font-size:12px; font-weight:700; color:var(--quiet); line-height:1.25;}
+  .unit-label{font-size:12px; font-weight:800; color:var(--unit-red); line-height:1.25; opacity:.9;}
   .unit-val{display:flex; align-items:baseline; gap:2px;}
-  .unit-num{font-size:30px; font-weight:800; line-height:1.08; letter-spacing:-.02em;}
-  .unit-won{font-size:15px; font-weight:700; color:var(--quiet);}
+  .unit-num{font-size:30px; font-weight:800; line-height:1.08; letter-spacing:-.02em; color:var(--unit-red);}
+  .unit-won{font-size:15px; font-weight:800; color:var(--unit-red);}
   .total{margin:0; font-size:13px; color:var(--quiet); line-height:1.4;}
   .total b{font-size:15px; font-weight:800; color:var(--text); margin-left:2px;}
   .total .sub{display:block; font-size:12px; font-weight:500; color:var(--quiet); margin-top:1px;}
+  .save{
+    margin:6px 0 0; padding:5px 9px; border-radius:9px; background:var(--fill);
+    font-size:12px; font-weight:600; color:var(--quiet); line-height:1.45;
+  }
+  .save b{font-weight:800; color:var(--text);}
 
   .buy{
     display:flex; align-items:center; justify-content:center; height:44px; margin-top:10px;
@@ -164,10 +225,25 @@
   <header>
     <div class="title-row">
       <h1>사장님 비품 단가표</h1>
-      <span class="date-badge" id="asOf">2026.12.28 기준</span>
+      <span class="date-badge" id="asOf">2026.12.30 기준</span>
     </div>
-    <p class="scope">식당·배달 · 카페·베이커리 · 일반 가정 비품 30종 — 매장·사무실, 미용·뷰티 탭은 다음 업데이트 예정</p>
+    <p class="scope">식당·배달 · 카페·베이커리 · 일반 가정 · 매장·사무실 · 미용·뷰티 · 자취생 알뜰 — 6개 업종 비품 60종을 장당·개당·L당·롤당 단가로 비교합니다</p>
     <p class="ftc"><b>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b> 가격·재고는 수시 변동되므로 결제 전 쿠팡 페이지에서 확인해 주세요.</p>
+
+    <section class="cpbar" aria-label="쿠팡 공식 바로가기">
+      <a class="goldbox" href="https://link.coupang.com/a/jTnQye5sYK" target="_blank" rel="noopener">
+        <span class="gb-ico" aria-hidden="true">🔥</span>
+        <span class="gb-t"><b>쿠팡 공식 골든박스 특가</b><small>매일 오전 7시 오픈 · 오늘 하루 한정 특가</small></span>
+        <span class="gb-arrow" aria-hidden="true">→</span>
+      </a>
+      <form class="cpsearch" id="cpForm" action="https://pickglow.fantripstudio.com/api/coupang/search-link" method="get" target="_blank">
+        <label class="sr-only" for="cpq">쿠팡에서 다른 상품 검색</label>
+        <input id="cpq" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="쿠팡에서 다른 상품 검색 (예: 건전지, 테이프)">
+        <button type="submit">쿠팡 검색</button>
+      </form>
+      <a id="cpGo" class="sr-only" href="https://pickglow.fantripstudio.com/api/coupang/search-link" target="_blank" rel="noopener">쿠팡 검색</a>
+      <p class="cpnote">위 검색창은 이 단가표와 별개로 <b>쿠팡 전체 상품</b>을 쿠팡 파트너스 검색 링크로 엽니다. 아래 검색창은 이 단가표 안에서만 찾습니다.</p>
+    </section>
   </header>
 
   <div class="controls">
@@ -175,7 +251,10 @@
       <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="상품명·키워드 검색 (장갑, 아이스컵, 20L…)" aria-label="상품명·키워드 검색">
     </div>
-    <div class="tabs" id="tabs" role="tablist" aria-label="업종 탭"></div>
+    <div class="catbar">
+      <span class="catbar-label" id="catbarLabel">업종 카테고리</span>
+      <div class="tabs" id="tabs" role="tablist" aria-labelledby="catbarLabel"></div>
+    </div>
     <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
     <div class="toolrow">
       <div class="sorts" id="sorts" role="group" aria-label="정렬">
@@ -193,7 +272,7 @@
 
   <section class="list" id="list" aria-live="polite"></section>
 
-  <p class="footnote">가격은 2026-12-28 쿠팡 상품 페이지에서 직접 확인한 일반 판매가(계정별 웰컴백 쿠폰 등 개인 쿠폰가 제외)입니다.<br>단가는 총가격을 총수량으로 나눈 값(반올림)이며, 가격·재고는 쿠팡 페이지에서 확인해 주세요.</p>
+  <p class="footnote">기존 3개 탭(식당·배달 / 카페·베이커리 / 일반 가정) 30종 가격은 2026-12-28 쿠팡 상품 페이지에서 직접 확인한 일반 판매가(계정별 웰컴백 쿠폰 등 개인 쿠폰가 제외)입니다.<br>새로 추가한 3개 탭(매장·사무실 / 미용·뷰티 / 자취생 알뜰) 30종은 2026-12-23~30 쿠팡 판매가 추적 데이터(최저가) 기준 판매가이며, 카드의 ‘12/30 확인’ 등은 항목별 확인일입니다.<br>단가는 총가격을 총수량으로 나눈 값(반올림)이며, 가격·재고는 쿠팡 페이지에서 확인해 주세요.</p>
 </div>
 
 <script>
@@ -202,7 +281,10 @@
   var TABS = [
     { key:'restaurant', icon:'🍽️', label:'식당 · 배달',     cats:['위생·장갑', '물티슈·페이퍼', '세제·청소', '컵·수저·포장'] },
     { key:'cafe',       icon:'☕', label:'카페 · 베이커리', cats:['컵·뚜껑', '빨대·홀더·캐리어', '포장·소품'] },
-    { key:'home',       icon:'🏠', label:'일반 가정',       cats:['화장지·티슈', '세탁·세제', '주방·청소', '위생·정리'] }
+    { key:'home',       icon:'🏠', label:'일반 가정',       cats:['화장지·티슈', '세탁·세제', '주방·청소', '위생·정리'] },
+    { key:'store',      icon:'🏢', label:'매장 · 사무실',   cats:['포스·사무', '포장·테이프', '위생·청소'] },
+    { key:'beauty',     icon:'💇', label:'미용 · 뷰티',     cats:['위생·장갑', '일회용품', '타올·코튼'] },
+    { key:'solo',       icon:'🛏️', label:'자취생 알뜰',     cats:['화장지·티슈', '주방·세탁', '생활·청소'] }
   ];
 
   var ITEMS = [
@@ -450,6 +532,262 @@
       reviews:72250, rocket:true, sub:'정가 10,690원',
       keys:'롤백 위생롤백 위생백 크린랩 500매',
       url:'https://link.coupang.com/a/jP5HIAYC96', img:'img/biz-sanitarybag.jpg'
+    },
+
+    /* ───── 매장 · 사무실 (3차 10종) ───── */
+    {
+      id:'receipt', tab:'store', ord:1, cat:'포스·사무',
+      name:'한솔제지 POS 감열 영수증 용지 약관, 50롤',
+      qtyText:'50롤(79×70mm)', price:32800, unit:'1롤당', per:'656',
+      reviews:null, rocket:false, sub:'12/30 확인',
+      keys:'영수증 감열지 포스용지 감열용지 한솔 79mm 80mm 카드단말기 포스기',
+      url:'https://link.coupang.com/a/jTpxmzXpXE', img:'img/biz-receipt.jpg'
+    },
+    {
+      id:'copyA4', tab:'store', ord:2, cat:'포스·사무',
+      name:'한솔제지 복사용지 75 g, A4, 2500매',
+      qtyText:'2,500매(75g)', price:17670, unit:'1매당', per:'7',
+      reviews:null, rocket:true, sub:'12/29 확인',
+      keys:'A4용지 복사용지 복사지 한솔제지 75g 2500매 사무실 프린터',
+      url:'https://link.coupang.com/a/jTpy5T2a73', img:'img/biz-copyA4.jpg'
+    },
+    {
+      id:'labelpaper', tab:'store', ord:3, cat:'포스·사무',
+      name:'전지라벨지 1칸 210x297mm 100매 A4전체용지',
+      qtyText:'100매(A4 1칸)', price:20650, unit:'1매당', per:'207',
+      reviews:null, rocket:false, sub:'12/28 확인',
+      keys:'라벨지 A4 라벨용지 스티커 1칸 전지 주소 라벨',
+      url:'https://link.coupang.com/a/jTpJdaVI6f', img:'img/biz-labelpaper.jpg'
+    },
+    {
+      id:'boxtape', tab:'store', ord:4, cat:'포장·테이프',
+      name:'원준테이프 더블경포장 OPP 투명 박스테이프 50M 57mic, 50개',
+      qtyText:'50롤(48mm×50m)', price:24500, unit:'1롤당', per:'490',
+      reviews:null, rocket:false, sub:'12/24 확인',
+      keys:'박스테이프 OPP 투명 테이프 경포장 포장 50개',
+      url:'https://link.coupang.com/a/jTpD66DUHs', img:'img/biz-boxtape.jpg'
+    },
+    {
+      id:'bubblewrap', tab:'store', ord:5, cat:'포장·테이프',
+      name:'뽁뽁이 50cm(폭) x 50M(길이) 롤 에어캡 0.2T 포장 이사 완충',
+      qtyText:'1롤(50cm×50m)', price:6690, unit:'1m당', per:'134',
+      reviews:null, rocket:false, sub:'12/29 확인',
+      keys:'뽁뽁이 에어캡 완충재 포장 이사 50m 롤',
+      url:'https://link.coupang.com/a/jTpFIbu6BE', img:'img/biz-bubblewrap.jpg'
+    },
+    {
+      id:'parcelbox', tab:'store', ord:6, cat:'포장·테이프',
+      name:'박스사랑 우체국 택배박스 규격 튼튼한 골판지 상자, 10개, U5 5호',
+      qtyText:'10개(5호)', price:24810, unit:'1개당', per:'2,481',
+      reviews:null, rocket:false, sub:'12/23 확인',
+      keys:'택배박스 5호 우체국 박스 골판지 상자 포장 이사',
+      url:'https://link.coupang.com/a/jTpHok3Bts', img:'img/biz-parcelbox.jpg'
+    },
+    {
+      id:'wipes_biz', tab:'store', ord:7, cat:'위생·청소',
+      name:'자연속에 업소용 물티슈 1매 개별포장 엠보원단 무지필름 대용량 더존크린텍, 2000개, 1매입, 40g',
+      qtyText:'2,000매(개별포장)', price:26660, unit:'1매당', per:'13',
+      reviews:null, rocket:true, sub:'12/30 확인',
+      keys:'업소용 물티슈 개별포장 물티슈 대용량 식당 매장 2000매',
+      url:'https://link.coupang.com/a/jTpAC0HiYm', img:'img/biz-wipes_biz.jpg'
+    },
+    {
+      id:'handsoap', tab:'store', ord:8, cat:'위생·청소',
+      name:'비앙카 물비누 핸드워시 손세정제 대용량 리필, 4L, 1개',
+      qtyText:'4L', price:7400, unit:'1L당', per:'1,850',
+      reviews:null, rocket:false, sub:'12/29 확인',
+      keys:'손세정제 핸드워시 물비누 리필 대용량 4L 매장 화장실',
+      url:'https://link.coupang.com/a/jTpB9S03j2', img:'img/biz-handsoap.jpg'
+    },
+    {
+      id:'mask_kf94', tab:'store', ord:9, cat:'위생·청소',
+      name:'YOU&ME 정준호 국산 KF94 새부리형 마스크 대형 100매 8컬러',
+      qtyText:'100매(KF94 대형)', price:7480, unit:'1매당', per:'75',
+      reviews:null, rocket:false, sub:'12/29 확인',
+      keys:'KF94 마스크 100매 새부리형 국산 대형 매장 방역',
+      url:'https://link.coupang.com/a/jTpKHhceL6', img:'img/biz-mask_kf94.jpg'
+    },
+    {
+      id:'handtowel', tab:'store', ord:10, cat:'위생·청소',
+      name:'진양제지 가성비갑 핸드타월 5000매, 40개, 125매입',
+      qtyText:'5,000매(125매×40개)', price:19100, unit:'1매당', per:'4',
+      reviews:null, rocket:false, sub:'12/30 확인',
+      keys:'핸드타월 종이타월 5000매 매장 화장실 화장지 타월',
+      url:'https://link.coupang.com/a/jTpL7swmHd', img:'img/biz-handtowel.jpg'
+    },
+
+    /* ───── 미용 · 뷰티 (3차 10종) ───── */
+    {
+      id:'nitrile_typ', tab:'beauty', ord:1, cat:'위생·장갑',
+      name:'TYP 식품용 니트릴장갑 100개입*10개',
+      qtyText:'1,000매(100매×10개)', price:53900, unit:'1장당', per:'54',
+      reviews:null, rocket:true, sub:'12/29 확인',
+      keys:'니트릴장갑 1000매 블랙 위생장갑 미용실 미용',
+      url:'https://link.coupang.com/a/jTpOajtFam', img:'img/biz-nitrile_typ.jpg'
+    },
+    {
+      id:'haircap', tab:'beauty', ord:2, cat:'위생·장갑',
+      name:'푸디민 일회용 위생모 헤어캡 위생모자, 100개, 화이트',
+      qtyText:'100개', price:8600, unit:'1개당', per:'86',
+      reviews:null, rocket:true, sub:'12/28 확인',
+      keys:'헤어캡 위생모자 일회용 모자 미용실 위생모',
+      url:'https://link.coupang.com/a/jTpPJdPe0q', img:'img/biz-haircap.jpg'
+    },
+    {
+      id:'earcap', tab:'beauty', ord:3, cat:'위생·장갑',
+      name:'씨조 일회용 비닐 귀마개 이어캡 400p',
+      qtyText:'400개', price:4900, unit:'1개당', per:'12',
+      reviews:null, rocket:true, sub:'12/29 확인',
+      keys:'일회용 귀마개 이어캡 염색 미용실 비닐',
+      url:'https://link.coupang.com/a/jTp0CKgzFk', img:'img/biz-earcap.jpg'
+    },
+    {
+      id:'facecover', tab:'beauty', ord:4, cat:'위생·장갑',
+      name:'[로이스] 일회용 얼굴(페이스) 위생 커버 시트 두꺼운 타입 100매',
+      qtyText:'100매', price:8000, unit:'1매당', per:'80',
+      reviews:null, rocket:false, sub:'12/23 확인',
+      keys:'페이스커버 얼굴커버 위생시트 미용 마사지 일회용',
+      url:'https://link.coupang.com/a/jTp113oAAS', img:'img/biz-facecover.jpg'
+    },
+    {
+      id:'perm_paper', tab:'beauty', ord:5, cat:'일회용품',
+      name:'뜨리고 열펌 파지 셋팅펌 디지털펌 다운펌 겸용 미용실 일회용 파마지 펌종이 1000매, 1박스, 중(M)',
+      qtyText:'1,000매', price:5490, unit:'1매당', per:'5.5',
+      reviews:null, rocket:true, sub:'12/23 확인',
+      keys:'파마지 펌종이 일회용 미용실 열펌 1000매',
+      url:'https://link.coupang.com/a/jTpYHZsW84', img:'img/biz-perm_paper.jpg'
+    },
+    {
+      id:'apron', tab:'beauty', ord:6, cat:'일회용품',
+      name:'아르시안 일회용 부직포 위생앞치마 100매',
+      qtyText:'100매', price:9800, unit:'1매당', per:'98',
+      reviews:null, rocket:false, sub:'12/25 확인',
+      keys:'일회용 앞치마 부직포 위생앞치마 미용실 100매',
+      url:'https://link.coupang.com/a/jTpVMnATpQ', img:'img/biz-apron.jpg'
+    },
+    {
+      id:'gown', tab:'beauty', ord:7, cat:'일회용품',
+      name:'일회용치마 부직포 가운 왁싱 마사지 산부인과 검진 개별포장 50매',
+      qtyText:'50매(개별포장)', price:19800, unit:'1매당', per:'396',
+      reviews:null, rocket:false, sub:'12/29 확인',
+      keys:'일회용 가운 부직포 치마 왁싱 마사지 50매',
+      url:'https://link.coupang.com/a/jTpXb4pQxE', img:'img/biz-gown.jpg'
+    },
+    {
+      id:'cottonswab', tab:'beauty', ord:8, cat:'타올·코튼',
+      name:'코멧 베이직 나무 순면 면봉, 100개입, 20개',
+      qtyText:'2,000개(100개입×20)', price:4690, unit:'1개당', per:'2.3',
+      reviews:null, rocket:true, sub:'12/30 확인',
+      keys:'면봉 나무면봉 코멧 2000개 순면 화장',
+      url:'https://link.coupang.com/a/jTpRk7HES4', img:'img/biz-cottonswab.jpg'
+    },
+    {
+      id:'cottonpad', tab:'beauty', ord:9, cat:'타올·코튼',
+      name:'비타할로 무형광 도톰한 원형 순면 화장솜, 100개입, 6개',
+      qtyText:'600매(100매입×6)', price:11650, unit:'1매당', per:'19',
+      reviews:null, rocket:true, sub:'12/30 확인',
+      keys:'화장솜 순면 원형 비타할로 600매 클렌징',
+      url:'https://link.coupang.com/a/jTpSQNGKKi', img:'img/biz-cottonpad.jpg'
+    },
+    {
+      id:'facetowel', tab:'beauty', ord:10, cat:'타올·코튼',
+      name:'스위트라이프 천연 순면 일회용 페이스타올 100매',
+      qtyText:'100매', price:12500, unit:'1매당', per:'125',
+      reviews:null, rocket:true, sub:'12/29 확인',
+      keys:'페이스타올 일회용 타올 수건 미용실 100매',
+      url:'https://link.coupang.com/a/jTpUhyHPSC', img:'img/biz-facetowel.jpg'
+    },
+
+    /* ───── 자취생 알뜰 (3차 10종) ───── */
+    {
+      id:'tp_mona', tab:'solo', ord:1, cat:'화장지·티슈',
+      name:'모나리자 보타닉포레 블라썸 3겹 고급롤화장지, 27m, 30롤, 1개',
+      qtyText:'30롤(27m)', price:10810, unit:'1롤당', per:'360',
+      reviews:null, rocket:true, sub:'12/30 확인',
+      keys:'두루마리 휴지 화장지 30롤 모나리자 자취',
+      save:'다이소 12롤(5,000원·롤당 417원)보다 롤당 57원 저렴',
+      url:'https://link.coupang.com/a/jTp3qlDS20', img:'img/biz-tp_mona.jpg'
+    },
+    {
+      id:'wipes_bebe', tab:'solo', ord:2, cat:'화장지·티슈',
+      name:'베베드 물티슈 아기곰 캡형 대용량 엠보싱 저자극 아기물티슈 100매 10팩, 10개, 100매, 50g',
+      qtyText:'1,000매(100매×10팩)', price:10900, unit:'1매당', per:'11',
+      reviews:null, rocket:true, sub:'12/30 확인',
+      keys:'물티슈 100매 10팩 대용량 캡형 아기물티슈 자취',
+      save:'다이소 물티슈 100매(2,000원·장당 20원) 대비 장당 9원 저렴',
+      url:'https://link.coupang.com/a/jTp43iXbIO', img:'img/biz-wipes_bebe.jpg'
+    },
+    {
+      id:'kitchen_nat', tab:'solo', ord:3, cat:'화장지·티슈',
+      name:'자연쓰임 천연펄프 키친타올 150매 12롤, 2팩 총 24롤',
+      qtyText:'3,600매(150매×24롤)', price:15680, unit:'1매당', per:'4',
+      reviews:null, rocket:false, sub:'12/27 확인',
+      keys:'키친타올 150매 24롤 천연펄프 주방타올 자취',
+      save:'다이소 200매 8롤(장당 3.1원)보다 비싸지만 3겹 도톰형 24롤',
+      url:'https://link.coupang.com/a/jTp6NqHKEu', img:'img/biz-kitchen_nat.jpg'
+    },
+    {
+      id:'dish_bonjour', tab:'solo', ord:4, cat:'주방·세탁',
+      name:'봉쥬르끌레어 레몬클린 13L 주방세제 베이킹소다 대용량 말통세제',
+      qtyText:'13L', price:8760, unit:'1L당', per:'674',
+      reviews:null, rocket:false, sub:'12/30 확인',
+      keys:'주방세제 13L 대용량 말통 베이킹소다 설거지 자취',
+      save:'다이소 주방세제 1L(1,000원)보다 L당 326원 저렴',
+      url:'https://link.coupang.com/a/jTp8maIWMC', img:'img/biz-dish_bonjour.jpg'
+    },
+    {
+      id:'scrub_salim', tab:'solo', ord:5, cat:'주방·세탁',
+      name:'살림안심 세제일체형 일회용 수세미 뽑아쓰는 주방수세미 30매',
+      qtyText:'30매', price:4100, unit:'1매당', per:'137',
+      reviews:null, rocket:false, sub:'12/26 확인',
+      keys:'수세미 일회용 수세미 세제일체형 뽑아쓰는 30매',
+      save:'다이소 스펀지 수세미 26개(1,000원·개당 38원)보다 비싸지만 세제 일체형',
+      url:'https://link.coupang.com/a/jTqacM4yrI', img:'img/biz-scrub_salim.jpg'
+    },
+    {
+      id:'ziplock', tab:'solo', ord:6, cat:'주방·세탁',
+      name:'지퍼락 더블 지퍼백 중형, 중(M), 275개입, 1개',
+      qtyText:'275매(중형)', price:15910, unit:'1매당', per:'58',
+      reviews:null, rocket:false, sub:'12/29 확인',
+      keys:'지퍼백 지퍼락 중형 275매 더블 지퍼백',
+      save:'다이소 이중 지퍼백 대(15매 1,000원·장당 67원)보다 장당 9원 저렴',
+      url:'https://link.coupang.com/a/jTqbJIbYfk', img:'img/biz-ziplock.jpg'
+    },
+    {
+      id:'gloves_dispo', tab:'solo', ord:7, cat:'주방·세탁',
+      name:'일회용 비닐장갑 위생장갑 대용량 500매 4개, 4박스, 500개입',
+      qtyText:'2,000매(500매×4박스)', price:17500, unit:'1매당', per:'9',
+      reviews:null, rocket:false, sub:'12/28 확인',
+      keys:'위생장갑 비닐장갑 일회용 2000매 주방 자취',
+      save:'다이소 위생장갑 100매(2,000원·장당 20원) 대비 장당 11원 저렴',
+      url:'https://link.coupang.com/a/jTqdlx63i0', img:'img/biz-gloves_dispo.jpg'
+    },
+    {
+      id:'capsule', tab:'solo', ord:8, cat:'주방·세탁',
+      name:'카포드 듀얼코어 4in1 캡슐세탁세제 실내건조용 35개입',
+      qtyText:'35개입', price:16880, unit:'1회당', per:'482',
+      reviews:null, rocket:false, sub:'12/30 확인',
+      keys:'캡슐세탁세제 세탁세제 캡슐 35개입 카포드 자취',
+      save:'편의점 소용량 세제 반복 구매 없이 35회분 한 통(1회 482원)',
+      url:'https://link.coupang.com/a/jTqeYJBft6', img:'img/biz-capsule.jpg'
+    },
+    {
+      id:'drain_comet', tab:'solo', ord:9, cat:'생활·청소',
+      name:'코멧 싱크대 배수구 거름망, 500개입',
+      qtyText:'500매', price:4090, unit:'1매당', per:'8',
+      reviews:null, rocket:true, sub:'12/30 확인',
+      keys:'배수구 거름망 싱크대 거름망 코멧 500매',
+      save:'다이소 싱크대 거름망 50매(1,000원·장당 20원)보다 장당 12원 저렴',
+      url:'https://link.coupang.com/a/jTqgqmy54m', img:'img/biz-drain_comet.jpg'
+    },
+    {
+      id:'battery_aa', tab:'solo', ord:10, cat:'생활·청소',
+      name:'벡셀 알카라인 건전지 AA 24알, 24개입, 1세트',
+      qtyText:'24알(AA)', price:8970, unit:'1개당', per:'374',
+      reviews:null, rocket:false, sub:'12/27 확인',
+      keys:'AA 건전지 알카라인 벡셀 24알 자취',
+      save:'다이소 네오셀 AA 16알(3,000원·개당 188원)이 더 저렴 — 브랜드 알카라인 24알이 필요할 때',
+      url:'https://link.coupang.com/a/jTqifdsIVw', img:'img/biz-battery_aa.jpg'
     }
   ];
 
@@ -512,7 +850,7 @@
     var checked = getChk(it.id);
     var meta = esc(it.qtyText) +
       '<span class="dot">·</span>' + (it.rocket ? '로켓배송' : '일반배송') +
-      '<span class="dot">·</span>리뷰 ' + fmtRev(it.reviews);
+      (it.reviews ? '<span class="dot">·</span>리뷰 ' + fmtRev(it.reviews) : '');
     return '' +
       '<article class="card' + (checked ? ' picked' : '') + '" data-id="' + it.id + '">' +
         '<div class="card-head">' +
@@ -534,6 +872,7 @@
               '<p class="total">총 <b>' + fmt(it.price) + '원</b>' +
                 (it.sub ? '<span class="sub">' + esc(it.sub) + '</span>' : '') + '</p>' +
             '</div>' +
+            (it.save ? '<p class="save"><b>체감 절약</b> · ' + esc(it.save) + '</p>' : '') +
           '</div>' +
         '</div>' +
         '<a class="buy" href="' + it.url + '" target="_blank" rel="noopener">최저가 확인</a>' +
@@ -629,6 +968,24 @@
   buildChips();
   updateCount();
   render();
+
+  /* 쿠팡 전체 상품 검색 박스 → 쿠팡 파트너스 검색 링크(VIA pickglow API).
+     미니앱(외부 폼 이동 제한)에서도 열리도록 일반 <a href> 링크를 클릭한다. */
+  var cpForm = document.getElementById('cpForm');
+  var cpq = document.getElementById('cpq');
+  var cpGo = document.getElementById('cpGo');
+  var CP_BASE = 'https://pickglow.fantripstudio.com/api/coupang/search-link';
+  function cpUrl(){ return CP_BASE + '?q=' + encodeURIComponent((cpq.value || '').trim()); }
+  if(cpForm && cpq && cpGo){
+    cpq.addEventListener('input', function(){ cpGo.href = cpUrl(); });
+    cpForm.addEventListener('submit', function(e){
+      var q = (cpq.value || '').trim();
+      e.preventDefault();
+      if(!q){ cpq.focus(); return; }
+      cpGo.href = cpUrl();
+      cpGo.click();
+    });
+  }
 })();
 </script>
 </body>
